@@ -2,7 +2,7 @@ import { CANDIDATE_CONTEXT } from "./profile";
 import type { Env } from "./index";
 
 const MAX_JOB_TEXT_CHARS = 12000;
-const MODEL = "llama-3.3-70b-versatile";
+const MODEL = "openai/gpt-oss-120b";
 
 export type FitResult = {
   score: number;
