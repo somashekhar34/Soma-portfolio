@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Moon, Sun, Menu, X, FileDown, Target } from "lucide-react";
 import { useTheme } from "../hooks/useTheme";
 import { profile } from "../data/resume";
-import RecruiterModal from "./RecruiterModal";
 
 const links = [
   { href: "#about", label: "About" },
@@ -14,11 +13,10 @@ const links = [
   { href: "#testimonials", label: "Testimonials" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => void }) {
   const { theme, toggle } = useTheme();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [recruiterOpen, setRecruiterOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -54,7 +52,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2">
           <button
-            onClick={() => setRecruiterOpen(true)}
+            onClick={onOpenRecruiter}
             className="hidden items-center gap-1.5 rounded-full bg-accent-600 px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-accent-700 sm:inline-flex"
           >
             <Target size={15} />
@@ -109,7 +107,7 @@ export default function Navbar() {
             <button
               onClick={() => {
                 setOpen(false);
-                setRecruiterOpen(true);
+                onOpenRecruiter();
               }}
               className="flex items-center gap-1.5 text-sm font-medium text-accent-600 dark:text-accent-400"
             >
@@ -119,8 +117,6 @@ export default function Navbar() {
           </div>
         </div>
       )}
-
-      {recruiterOpen && <RecruiterModal onClose={() => setRecruiterOpen(false)} />}
     </header>
   );
 }

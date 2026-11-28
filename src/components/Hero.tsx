@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Mail, Sparkles } from "lucide-react";
+import { ArrowDown, Mail, Sparkles, Target } from "lucide-react";
 import { profile } from "../data/resume";
 import { GithubIcon, LinkedinIcon } from "./icons";
 
@@ -12,7 +12,7 @@ const fadeUp = {
   }),
 };
 
-export default function Hero() {
+export default function Hero({ onOpenRecruiter }: { onOpenRecruiter: () => void }) {
   return (
     <section id="top" className="relative overflow-hidden px-6 pt-20 pb-28 sm:pt-28">
       <div
@@ -20,6 +20,20 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(99,102,241,0.18),transparent)]"
       />
       <div className="mx-auto max-w-4xl text-center">
+        <div className="mb-4 flex justify-center">
+          <motion.button
+            custom={-1}
+            initial="hidden"
+            animate="show"
+            variants={fadeUp}
+            onClick={onOpenRecruiter}
+            className="inline-flex items-center gap-1.5 rounded-full bg-accent-600 px-4 py-1.5 text-xs font-semibold text-white shadow-md shadow-accent-600/20 transition hover:bg-accent-700"
+          >
+            <Target size={13} />
+            Are you a recruiter? Use this
+          </motion.button>
+        </div>
+
         <motion.div
           custom={0}
           initial="hidden"
