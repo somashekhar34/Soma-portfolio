@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowDown, Mail, Sparkles, Target } from "lucide-react";
 import { profile } from "../data/resume";
+import { gmailComposeUrl } from "../lib/links";
 import { GithubIcon, LinkedinIcon } from "./icons";
 
 const fadeUp = {
@@ -123,7 +124,9 @@ export default function Hero({ onOpenRecruiter }: { onOpenRecruiter: () => void 
             <LinkedinIcon size={22} />
           </a>
           <a
-            href={`mailto:${profile.email}`}
+            href={gmailComposeUrl(profile.email, "Let's connect")}
+            target="_blank"
+            rel="noreferrer"
             aria-label="Email"
             className="text-slate-500 transition hover:text-accent-600 dark:text-slate-400 dark:hover:text-accent-400"
           >

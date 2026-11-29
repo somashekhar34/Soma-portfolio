@@ -1,10 +1,16 @@
 import { motion } from "framer-motion";
 import { Mail, Phone, Rss } from "lucide-react";
 import { profile } from "../data/resume";
+import { gmailComposeUrl } from "../lib/links";
 import { GithubIcon, LinkedinIcon } from "./icons";
 
 const links = [
-  { label: "Email", value: profile.email, href: `mailto:${profile.email}`, icon: Mail },
+  {
+    label: "Email",
+    value: profile.email,
+    href: gmailComposeUrl(profile.email, "Let's connect"),
+    icon: Mail,
+  },
   { label: "Phone", value: profile.phone, href: `tel:${profile.phone.replace(/\s+/g, "")}`, icon: Phone },
   { label: "GitHub", value: "somashekhar34", href: profile.github, icon: GithubIcon },
   { label: "LinkedIn", value: "somasekhar-addakula", href: profile.linkedin, icon: LinkedinIcon },
