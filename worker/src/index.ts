@@ -89,7 +89,10 @@ async function fetchJobTextFromUrl(url: string): Promise<string> {
     throw new Error("That URL didn't return a readable web page.");
   }
 
-  const html = await res.text();
+  let html = await res.text();
+  if (html.length > 500_000) {
+    html = html.slice(0, 500_000);
+  }
   const text = stripHtml(html);
 
   if (text.length < 200) {
@@ -212,45 +215,61 @@ function isAdminAuthed(request: Request, env: Env): boolean {
   return key === env.ADMIN_KEY;
 }
 
+async function routeRequest(request: Request, env: Env): Promise<Response> {
+  const origin = request.headers.get("Origin");
+  const url = new URL(request.url);
+
+  if (request.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: corsHeaders(origin) });
+  }
+
+  if (url.pathname === "/admin" && request.method === "GET") {
+    return new Response(renderAdminPage(), {
+      headers: { "Content-Type": "text/html; charset=utf-8" },
+    });
+  }
+
+  if (url.pathname === "/stats" && request.method === "GET") {
+    if (!isAdminAuthed(request, env)) {
+      return json({ error: "Unauthorized." }, 401, origin);
+    }
+    try {
+      const stats = await getStats(env);
+      return json(stats, 200, origin);
+    } catch (e) {
+      return json({ error: (e as Error).message || "Failed to load stats." }, 500, origin);
+    }
+  }
+
+  if (url.pathname === "/analyze" && request.method === "POST") {
+    return handleAnalyze(request, env, origin);
+  }
+
+  if (url.pathname === "/feedback" && request.method === "POST") {
+    return handleFeedback(request, env, origin);
+  }
+
+  if (request.method !== "GET" && request.method !== "POST") {
+    return json({ error: "Method not allowed." }, 405, origin);
+  }
+
+  return json({ error: "Not found." }, 404, origin);
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const origin = request.headers.get("Origin");
-    const url = new URL(request.url);
-
-    if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: corsHeaders(origin) });
+    // Top-level safety net: any uncaught exception anywhere below (including
+    // ones we didn't anticipate) still gets a proper CORS-tagged JSON error
+    // instead of a bare edge error page the browser reports as "Failed to fetch".
+    try {
+      return await routeRequest(request, env);
+    } catch (e) {
+      return json(
+        { error: (e as Error)?.message || "Unexpected server error. Please try again." },
+        500,
+        origin,
+      );
     }
-
-    if (url.pathname === "/admin" && request.method === "GET") {
-      return new Response(renderAdminPage(), {
-        headers: { "Content-Type": "text/html; charset=utf-8" },
-      });
-    }
-
-    if (url.pathname === "/stats" && request.method === "GET") {
-      if (!isAdminAuthed(request, env)) {
-        return json({ error: "Unauthorized." }, 401, origin);
-      }
-      try {
-        const stats = await getStats(env);
-        return json(stats, 200, origin);
-      } catch (e) {
-        return json({ error: (e as Error).message || "Failed to load stats." }, 500, origin);
-      }
-    }
-
-    if (url.pathname === "/analyze" && request.method === "POST") {
-      return handleAnalyze(request, env, origin);
-    }
-
-    if (url.pathname === "/feedback" && request.method === "POST") {
-      return handleFeedback(request, env, origin);
-    }
-
-    if (request.method !== "GET" && request.method !== "POST") {
-      return json({ error: "Method not allowed." }, 405, origin);
-    }
-
-    return json({ error: "Not found." }, 404, origin);
   },
 };
