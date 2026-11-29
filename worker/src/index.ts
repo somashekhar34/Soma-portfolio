@@ -58,6 +58,98 @@ function stripHtml(html: string): string {
     .trim();
 }
 
+const FETCH_HEADERS_HTML = {
+  "User-Agent": "Mozilla/5.0 (compatible; SomaFitAnalyzer/1.0; +https://somaaddakula.com)",
+  Accept: "text/html,application/xhtml+xml",
+};
+const FETCH_HEADERS_JSON = {
+  "User-Agent": "Mozilla/5.0 (compatible; SomaFitAnalyzer/1.0; +https://somaaddakula.com)",
+  Accept: "application/json",
+};
+
+function unescapeHtmlEntities(s: string): string {
+  return s
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
+}
+
+// Workday hosts the real job text behind an internal JSON API; the public
+// page is client-rendered and yields almost no text via plain HTML fetch.
+async function fetchViaWorkdayApi(parsed: URL): Promise<string | null> {
+  const hostMatch = parsed.hostname.match(/^([a-z0-9-]+)\.wd\d+\.myworkdayjobs\.com$/i);
+  if (!hostMatch) return null;
+
+  const tenant = hostMatch[1];
+  const segments = parsed.pathname.split("/").filter(Boolean);
+  const jobIdx = segments.indexOf("job");
+  if (jobIdx <= 0 || jobIdx === segments.length - 1) return null;
+
+  const siteName = segments[jobIdx - 1];
+  const jobPath = segments.slice(jobIdx + 1).join("/");
+  const apiUrl = `https://${parsed.hostname}/wday/cxs/${tenant}/${siteName}/job/${jobPath}`;
+
+  try {
+    const res = await fetch(apiUrl, { headers: FETCH_HEADERS_JSON });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { jobPostingInfo?: { title?: string; jobDescription?: string } };
+    const info = data.jobPostingInfo;
+    if (!info?.jobDescription) return null;
+    const text = stripHtml(`${info.title || ""}\n${info.jobDescription}`);
+    return text.length >= 200 ? text : null;
+  } catch {
+    return null;
+  }
+}
+
+// Greenhouse's boards-api host returns JSON (not HTML), so it would otherwise
+// be rejected outright by the generic HTML fetch's content-type check.
+async function fetchViaGreenhouseApi(parsed: URL): Promise<string | null> {
+  if (parsed.hostname !== "boards-api.greenhouse.io") return null;
+
+  try {
+    const res = await fetch(parsed.toString(), { headers: FETCH_HEADERS_JSON });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { title?: string; content?: string };
+    if (!data.content) return null;
+    const content = unescapeHtmlEntities(data.content);
+    const text = stripHtml(`${data.title || ""}\n${content}`);
+    return text.length >= 200 ? text : null;
+  } catch {
+    return null;
+  }
+}
+
+// Many ATS/career-site pages embed schema.org JobPosting structured data
+// (added for Google for Jobs SEO) even when the visible page is a JS-rendered
+// SPA that yields little else — this is a useful general-purpose fallback.
+function extractJsonLdJobDescription(html: string): string | null {
+  const scriptRe = /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+  let match: RegExpExecArray | null;
+  while ((match = scriptRe.exec(html))) {
+    let data: unknown;
+    try {
+      data = JSON.parse(match[1].trim());
+    } catch {
+      continue;
+    }
+    const candidates = Array.isArray(data) ? data : [data];
+    for (const item of candidates) {
+      const obj = item as Record<string, unknown> | null;
+      if (!obj || typeof obj !== "object") continue;
+      const type = obj["@type"];
+      const isJobPosting = type === "JobPosting" || (Array.isArray(type) && type.includes("JobPosting"));
+      if (isJobPosting && typeof obj.description === "string") {
+        const title = typeof obj.title === "string" ? obj.title : "";
+        return stripHtml(`${title}\n${obj.description}`);
+      }
+    }
+  }
+  return null;
+}
+
 async function fetchJobTextFromUrl(url: string): Promise<string> {
   let parsed: URL;
   try {
@@ -69,12 +161,11 @@ async function fetchJobTextFromUrl(url: string): Promise<string> {
     throw new Error("Only http(s) URLs are supported.");
   }
 
+  const apiText = (await fetchViaWorkdayApi(parsed)) || (await fetchViaGreenhouseApi(parsed));
+  if (apiText) return apiText;
+
   const res = await fetch(parsed.toString(), {
-    headers: {
-      "User-Agent":
-        "Mozilla/5.0 (compatible; SomaFitAnalyzer/1.0; +https://somaaddakula.com)",
-      Accept: "text/html,application/xhtml+xml",
-    },
+    headers: FETCH_HEADERS_HTML,
     redirect: "follow",
   });
 
@@ -93,6 +184,12 @@ async function fetchJobTextFromUrl(url: string): Promise<string> {
   if (html.length > 500_000) {
     html = html.slice(0, 500_000);
   }
+
+  const jsonLdText = extractJsonLdJobDescription(html);
+  if (jsonLdText && jsonLdText.length >= 200) {
+    return jsonLdText;
+  }
+
   const text = stripHtml(html);
 
   if (text.length < 200) {
