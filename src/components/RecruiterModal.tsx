@@ -45,6 +45,7 @@ export default function RecruiterModal({ onClose }: { onClose: () => void }) {
   const [result, setResult] = useState<FitResult | null>(null);
   const [feedbackState, setFeedbackState] = useState<"idle" | "correcting" | "sent">("idle");
   const [correction, setCorrection] = useState("");
+  const [rateLimited, setRateLimited] = useState(false);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -58,7 +59,7 @@ export default function RecruiterModal({ onClose }: { onClose: () => void }) {
     };
   }, [onClose]);
 
-  const canSubmit = value.trim().length > 0 && !loading;
+  const canSubmit = value.trim().length > 0 && !loading && !rateLimited;
 
   const handleSubmit = async () => {
     if (!canSubmit) return;
@@ -73,6 +74,7 @@ export default function RecruiterModal({ onClose }: { onClose: () => void }) {
       });
       const data = await res.json();
       if (!res.ok) {
+        if (res.status === 429) setRateLimited(true);
         throw new Error(data.error || "Something went wrong. Please try again.");
       }
       setResult(data as FitResult);
@@ -206,6 +208,8 @@ export default function RecruiterModal({ onClose }: { onClose: () => void }) {
                 <>
                   <Loader2 size={16} className="animate-spin" /> Analyzing...
                 </>
+              ) : rateLimited ? (
+                "Limit reached — try again later"
               ) : (
                 "Analyze Fit"
               )}
