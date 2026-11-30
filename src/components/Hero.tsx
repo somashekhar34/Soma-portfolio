@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Mail, Sparkles, Target } from "lucide-react";
+import { ArrowDown, Mail, Phone, Sparkles, Target } from "lucide-react";
 import { profile } from "../data/resume";
 import { gmailComposeUrl } from "../lib/links";
-import { GithubIcon, LinkedinIcon } from "./icons";
+import { LinkedinIcon } from "./icons";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
@@ -106,22 +106,11 @@ export default function Hero({ onOpenRecruiter }: { onOpenRecruiter: () => void 
           className="mt-8 flex items-center justify-center gap-5"
         >
           <a
-            href={profile.github}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub"
+            href={`tel:${profile.phone.replace(/\s+/g, "")}`}
+            aria-label="Call"
             className="text-slate-500 transition hover:text-accent-600 dark:text-slate-400 dark:hover:text-accent-400"
           >
-            <GithubIcon size={22} />
-          </a>
-          <a
-            href={profile.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn"
-            className="text-slate-500 transition hover:text-accent-600 dark:text-slate-400 dark:hover:text-accent-400"
-          >
-            <LinkedinIcon size={22} />
+            <Phone size={22} />
           </a>
           <a
             href={gmailComposeUrl(profile.email, "Let's connect")}
@@ -131,6 +120,15 @@ export default function Hero({ onOpenRecruiter }: { onOpenRecruiter: () => void 
             className="text-slate-500 transition hover:text-accent-600 dark:text-slate-400 dark:hover:text-accent-400"
           >
             <Mail size={22} />
+          </a>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="text-slate-500 transition hover:text-accent-600 dark:text-slate-400 dark:hover:text-accent-400"
+          >
+            <LinkedinIcon size={22} />
           </a>
         </motion.div>
       </div>
