@@ -96,6 +96,24 @@ export default function Hero({ onOpenRecruiter }: { onOpenRecruiter: () => void 
           >
             Get in Touch
           </a>
+          <a
+            href="#experience"
+            className="rounded-full border border-slate-300 px-6 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-accent-400 hover:text-accent-600 dark:border-slate-700 dark:text-slate-200 dark:hover:border-accent-400 dark:hover:text-accent-400"
+          >
+            Experience
+          </a>
+          <a
+            href="#skills"
+            className="rounded-full border border-slate-300 px-6 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-accent-400 hover:text-accent-600 dark:border-slate-700 dark:text-slate-200 dark:hover:border-accent-400 dark:hover:text-accent-400"
+          >
+            Skills
+          </a>
+          <a
+            href="#testimonials"
+            className="rounded-full border border-slate-300 px-6 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-accent-400 hover:text-accent-600 dark:border-slate-700 dark:text-slate-200 dark:hover:border-accent-400 dark:hover:text-accent-400"
+          >
+            Testimonials
+          </a>
           <button
             onClick={onOpenRecruiter}
             className="inline-flex items-center gap-1.5 rounded-full border border-accent-300 px-6 py-2.5 text-sm font-semibold text-accent-600 transition hover:bg-accent-50 dark:border-accent-500/40 dark:text-accent-400 dark:hover:bg-accent-500/10"
