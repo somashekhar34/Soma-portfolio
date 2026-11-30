@@ -230,58 +230,6 @@ export const experience: ExperienceItem[] = [
   },
 ];
 
-export type Project = {
-  title: string;
-  description: string;
-  tags: string[];
-  context: string;
-};
-
-export const projects: Project[] = [
-  {
-    title: "Fraud Detection & Investigator Portal",
-    description:
-      "An event-driven fraud intelligence platform for a state unemployment agency: clickstream + batch claims data feed a SQL rules engine with versioned flag history and a Neo4j property-graph layer that surfaces cross-matches between linked claimants, backed by Document AI identity checks.",
-    tags: ["BigQuery", "Snowflake", "Databricks", "Neo4j", "Cloud Functions", "Document AI"],
-    context: "Egen Inc",
-  },
-  {
-    title: "Contact Center AI Voice Agent",
-    description:
-      "A production Google Contact Center AI voice agent automating employer service calls end-to-end, wired into backend systems through OpenAPI and webhooks on Cloud Run, and load-tested with Locust before rollout.",
-    tags: ["Dialogflow CX", "Google CCAI", "Cloud Run", "OpenAPI", "Locust"],
-    context: "Egen Inc",
-  },
-  {
-    title: "Collision Calibration Prediction Pipeline",
-    description:
-      "A real-time streaming pipeline predicting whether a vehicle needs recalibration after repair from its make, model, and parts list, using BERT/Gemini to fill in missing or inconsistent parts codes.",
-    tags: ["Streaming", "BERT", "Gemini", "Real-time ML"],
-    context: "Egen Inc · Caliber Collision",
-  },
-  {
-    title: "Squidgy: Agentic Automation Platform",
-    description:
-      "One of four AI products at an early-stage startup: a multi-agent automation platform built on Python, PostgreSQL, and Supabase with n8n workflows over MCP, which helped win five paying clients across the UK and Australia.",
-    tags: ["Python", "Supabase", "n8n", "MCP", "Multi-agent"],
-    context: "4142 Limited",
-  },
-  {
-    title: "Mental Healthcare Analytics Platform",
-    description:
-      "A clinical analytics platform bridging patients, providers, and insurers, with a predictive model recommending the right level of care from symptoms and outcomes, and GenAI features (GPT-3, LangChain, Pinecone) validated with clinician-reviewed labeling.",
-    tags: ["AWS", "PySpark", "Kafka", "LangChain", "Pinecone", "HL7/FHIR"],
-    context: "Spero Institute",
-  },
-  {
-    title: "Cross-Channel Ad Spend Platform",
-    description:
-      "A unified data platform reconciling campaign, click, conversion, and spend data across Amazon Ads, Facebook, Pinterest, DV360, and The Trade Desk, modeled with dbt and surfaced through Tableau dashboards that shifted marketing budget to top performers.",
-    tags: ["dbt", "Azure Databricks", "Dagster", "Tableau"],
-    context: "Infosys Limited",
-  },
-];
-
 export const education = {
   degree: "Master of Science in Data Science",
   school: "State University of New York at Buffalo",
