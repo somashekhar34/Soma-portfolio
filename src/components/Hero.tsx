@@ -85,12 +85,6 @@ export default function Hero({ onOpenRecruiter }: { onOpenRecruiter: () => void 
           className="mt-8 flex flex-wrap items-center justify-center gap-3"
         >
           <a
-            href="#projects"
-            className="rounded-full bg-accent-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-accent-600/20 transition hover:bg-accent-700"
-          >
-            View Projects
-          </a>
-          <a
             href="#contact"
             className="rounded-full border border-slate-300 px-6 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-accent-400 hover:text-accent-600 dark:border-slate-700 dark:text-slate-200 dark:hover:border-accent-400 dark:hover:text-accent-400"
           >
@@ -113,6 +107,12 @@ export default function Hero({ onOpenRecruiter }: { onOpenRecruiter: () => void 
             className="rounded-full border border-slate-300 px-6 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-accent-400 hover:text-accent-600 dark:border-slate-700 dark:text-slate-200 dark:hover:border-accent-400 dark:hover:text-accent-400"
           >
             Testimonials
+          </a>
+          <a
+            href="#projects"
+            className="rounded-full border border-slate-300 px-6 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-accent-400 hover:text-accent-600 dark:border-slate-700 dark:text-slate-200 dark:hover:border-accent-400 dark:hover:text-accent-400"
+          >
+            View Projects
           </a>
           <button
             onClick={onOpenRecruiter}
