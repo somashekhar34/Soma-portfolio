@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { Moon, Sun, Menu, X, FileDown, Target } from "lucide-react";
+import { Moon, Sun, Menu, X, FileDown, Target, Phone, Mail } from "lucide-react";
 import { useTheme } from "../hooks/useTheme";
 import { profile } from "../data/resume";
+import { gmailComposeUrl } from "../lib/links";
 
 const links = [
   { href: "#about", label: "About" },
@@ -51,6 +52,22 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
         </div>
 
         <div className="flex items-center gap-2">
+          <a
+            href={`tel:${profile.phone.replace(/\s+/g, "")}`}
+            aria-label="Call"
+            className="rounded-full p-2 text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+          >
+            <Phone size={18} />
+          </a>
+          <a
+            href={gmailComposeUrl(profile.email, "Let's connect")}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Email"
+            className="rounded-full p-2 text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+          >
+            <Mail size={18} />
+          </a>
           <button
             onClick={onOpenRecruiter}
             className="hidden items-center gap-1.5 rounded-full bg-accent-600 px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-accent-700 sm:inline-flex"
@@ -86,6 +103,22 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
       {open && (
         <div className="border-t border-slate-200 bg-white px-6 py-4 md:hidden dark:border-slate-800 dark:bg-slate-950">
           <div className="flex flex-col gap-4">
+            <a
+              href={`tel:${profile.phone.replace(/\s+/g, "")}`}
+              className="flex items-center gap-1.5 text-sm font-medium text-slate-700 dark:text-slate-200"
+            >
+              <Phone size={15} />
+              {profile.phone}
+            </a>
+            <a
+              href={gmailComposeUrl(profile.email, "Let's connect")}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-1.5 text-sm font-medium text-slate-700 dark:text-slate-200"
+            >
+              <Mail size={15} />
+              {profile.email}
+            </a>
             {links.map((l) => (
               <a
                 key={l.href}
