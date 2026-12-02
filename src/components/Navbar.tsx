@@ -55,7 +55,7 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
             className="hidden items-center gap-1.5 rounded-full bg-accent-600 px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-accent-700 sm:inline-flex"
           >
             <Target size={15} />
-            For Recruiters
+            Work With Me
           </button>
           <a
             href={`${import.meta.env.BASE_URL}${profile.resumeFile}`}
@@ -111,7 +111,7 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
               className="flex items-center gap-1.5 text-sm font-medium text-accent-600 dark:text-accent-400"
             >
               <Target size={15} />
-              For Recruiters
+              For Recruiters & Collaborators
             </button>
           </div>
         </div>

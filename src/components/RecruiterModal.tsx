@@ -128,7 +128,7 @@ export default function RecruiterModal({ onClose }: { onClose: () => void }) {
           <div>
             <div className="flex items-center gap-1.5 text-accent-600 dark:text-accent-400">
               <Sparkles size={16} />
-              <span className="text-xs font-semibold uppercase tracking-wide">For Recruiters</span>
+              <span className="text-xs font-semibold uppercase tracking-wide">For Recruiters & Collaborators</span>
             </div>
             <h3 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
               How well do I fit your role?
