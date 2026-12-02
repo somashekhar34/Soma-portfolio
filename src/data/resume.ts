@@ -116,6 +116,8 @@ export const testimonials: Testimonial[] = [
     names: "Aaron & Andy",
     company: "Hot Brass Orlando",
     note: "Worked together at Hot Brass Orlando, where I built and maintain their website from zero to launch.",
+    video: "testimonials/aaronandy.mp4",
+    poster: "testimonials/aaronandy-poster.jpg",
   },
 ];
 
