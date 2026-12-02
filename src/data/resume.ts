@@ -3,7 +3,7 @@ export const profile = {
   shortName: "Somasekhar Addakula",
   title: "Data Engineer",
   summary:
-    "Data engineer with 4+ years designing data models, warehouses, and ETL/ELT pipelines in SQL, Spark SQL, and Python across AWS, Azure Databricks, GCP, and Snowflake. I build customer service and support data, including a production Contact Center AI agent for service calls; security and fraud data intelligence with risk flags and anomaly detection; and generative AI, agentic AI, and knowledge-graph data foundations. I own data quality, monitoring, on-call incident response, and root-cause analysis, follow security and compliance standards, and mentor engineers.",
+    "Data engineer with 4+ years designing data models, warehouses, and ETL/ELT pipelines in SQL, Spark SQL, and Python on Snowflake, Databricks, AWS (Redshift, S3, Glue, Lambda), and GCP (BigQuery). I build customer service and support data, including a production Contact Center AI agent for service calls; security and fraud data intelligence with risk flags, anomaly detection, and access controls; and generative AI, agentic AI, and knowledge-graph data foundations. I own data quality, monitoring, on-call incident response, and root-cause analysis, follow security and compliance standards, and mentor engineers.",
   location: "United States",
   email: "somasekhar.addakula@gmail.com",
   phone: "+1 716 604 4029",
@@ -130,22 +130,22 @@ export const skillGroups: SkillGroup[] = [
   {
     title: "Languages & Advanced SQL",
     skills: [
-      "Python", "SQL", "PySpark", "Spark SQL", "TypeScript", "JavaScript", "C",
-      "BigQuery TVFs", "MERGE/UPDATE DML", "Property Graphs",
+      "Python", "SQL", "PySpark", "Spark SQL", "TypeScript", "JavaScript", "C", "PHP", "HTML", "CSS",
+      "BigQuery TVFs", "Views", "MERGE/UPDATE DML", "Aggregations", "Property Graphs",
     ],
   },
   {
     title: "Cloud Platforms",
     skills: [
-      "AWS (S3, Glue, EMR, Redshift, Lambda, Kinesis, DynamoDB, Step Functions)",
-      "GCP (BigQuery, Dataflow, Dataproc, Pub/Sub, Cloud Run, Cloud Composer)",
-      "Azure (Data Factory, Databricks, Synapse, Event Hubs, Entra ID)",
+      "AWS (S3, Glue, EMR, Athena, Redshift, Lambda, Kinesis, Firehose, DynamoDB, Step Functions, CloudWatch, IAM)",
+      "GCP (BigQuery, Dataflow, Dataproc, Pub/Sub, Cloud Composer, Cloud Run, Cloud Functions, Cloud Storage, IAM)",
+      "Azure (Data Factory, Databricks, Synapse, Data Lake Storage, Event Hubs, Entra ID)",
     ],
   },
   {
     title: "Warehousing & Databases",
     skills: [
-      "Snowflake", "BigQuery", "Redshift", "PostgreSQL", "MySQL", "Oracle",
+      "Snowflake", "Databricks (PySpark, Spark SQL)", "BigQuery", "Redshift", "PostgreSQL", "MySQL", "Oracle",
       "Firestore", "Supabase", "Neo4j", "Redis", "Pinecone",
     ],
   },
@@ -157,18 +157,20 @@ export const skillGroups: SkillGroup[] = [
     title: "Generative & Conversational AI",
     skills: [
       "LLMs & LangChain", "GPT / Gemini / BERT", "Prompt Engineering", "Vector Retrieval",
-      "Dialogflow CX", "Google Contact Center AI (CCAI)", "ElevenLabs", "Hugging Face Transformers",
+      "Claude Code", "Codex", "Citadel", "Scale AI Data Labeling",
+      "Dialogflow CX", "Google Contact Center AI (CCAI)", "ElevenLabs", "GoHighLevel", "Hugging Face Transformers",
     ],
   },
   {
     title: "Web, APIs & Backend",
-    skills: ["Flask", "FastAPI", "Node.js", "React", "Angular", "WebSockets", "WebRTC", "Twilio", "REST/OpenAPI"],
+    skills: ["Flask", "FastAPI", "Node.js", "React", "Angular", "WebSockets", "WebRTC", "Twilio", "REST/OpenAPI", "Postman"],
   },
   {
     title: "ML, BI & DevOps",
     skills: [
-      "scikit-learn", "TensorFlow", "Keras", "Tableau", "Power BI", "Looker Studio",
-      "Terraform", "Git", "pytest", "Locust", "Kafka",
+      "Machine Learning", "scikit-learn", "TensorFlow", "Keras", "OpenCV", "Pillow", "NLTK", "spaCy",
+      "Tableau", "Power BI", "Looker Studio", "KPI Scorecards", "Data Visualization",
+      "Terraform", "Git", "pytest", "Black", "Flake8", "Botium", "Locust", "Kafka", "Cron Scheduling", "Render",
     ],
   },
 ];
@@ -188,23 +190,24 @@ export const experience: ExperienceItem[] = [
     period: "2024 - Present",
     location: "Illinois, United States",
     bullets: [
-      "Built a fraud detection platform for a state unemployment insurance agency, combining LogRocket clickstream data with batch claims, wage, and employer data in BigQuery and Snowflake.",
-      "Engineered an event-driven ingestion pipeline (Cloud Functions, Scheduler, PySpark on Databricks) made idempotent with MERGE loads, retries, and alerting, feeding session- and user-level anomaly flags.",
-      "Developed a SQL rules engine with versioned flag history and a Neo4j property-graph solution to surface cross-matches between linked claimants, behind an investigator portal with Document AI ID checks.",
+      "Built a fraud detection platform for a state unemployment insurance agency on Snowflake and Databricks, combining LogRocket clickstream streams with batch claims, wage, and employer data.",
+      "Engineered an event-driven LogRocket pipeline processed with PySpark on Databricks into Snowflake, made idempotent with MERGE loads, retries, and alerting, feeding session- and user-level anomaly flags.",
+      "Developed a SQL rules engine in Snowflake with versioned flag history behind an investigator portal with Document AI ID checks, plus a Neo4j graph solution on BigQuery and GCP to find cross-matches between linked claimants.",
       "Built a Google Contact Center AI voice agent automating employer service calls, integrated with backend data via OpenAPI and webhooks on Cloud Run, and load-tested with Locust.",
       "For Caliber Collision, built a real-time streaming pipeline predicting whether a vehicle needs calibration after repair, using BERT/Gemini to fill missing parts codes.",
     ],
   },
   {
-    role: "Data Engineer",
+    role: "Big Data Engineer / ETL Developer",
     company: "Infosys Limited",
     period: "2021 - 2023",
     location: "India",
     bullets: [
-      "Built a data platform optimizing sales and ad spend across Amazon Ads, Facebook, Pinterest, DV360, The Trade Desk, and Google Analytics, unifying campaign, click, conversion, and spend data.",
-      "Ingested platform data via scheduled batch jobs (Dagster, Azure Data Factory) and streaming feeds, processing it with PySpark/Spark SQL on Azure Databricks.",
-      "Modeled cross-channel campaign performance (ROAS, CPA, spend pacing) with dbt, with validation and reconciliation checks.",
-      "Delivered Tableau dashboards guiding the client's marketing team to shift budget toward the best-performing platforms.",
+      "Built a data platform optimizing sales and ad spend across Amazon Ads (Sponsored Products, Amazon DSP), Facebook, Pinterest, Teads, DV360, The Trade Desk, Google Analytics, and other ad platforms, unifying campaign, click, conversion, and spend data.",
+      "Ingested platform data via scheduled batch jobs (Dagster DAGs, Azure Data Factory) and streaming feeds, processing it with PySpark and Spark SQL on Azure Databricks.",
+      "Modeled cross-channel campaign performance (ROAS, cost per acquisition, spend pacing) with dbt, with validation and reconciliation checks so spend matched across platforms.",
+      "Delivered Tableau dashboards showing which channels, campaigns, and creatives drove sales, helping the client's marketing team shift budget to the best-performing platforms.",
+      "Kept pipelines reliable and tested with Git, code review, pytest, black, and flake8, and led ingestion workstreams with the client's marketing and analytics teams across regions.",
     ],
   },
   {
@@ -215,18 +218,19 @@ export const experience: ExperienceItem[] = [
     bullets: [
       "Built a mental healthcare analytics platform bridging patients, providers, and insurers to ensure patients receive the right care and documentation.",
       "Integrated a predictive model recommending the required level of care from symptoms and measurement-based care metrics, learning from outcomes over time.",
-      "Built ETL pipelines on AWS (S3, Glue, Redshift, Lambda) with PySpark plus Kafka streaming, processing clinical data using HL7 and FHIR standards.",
-      "Added generative AI features with GPT-3, LangChain, and Pinecone, using Scale AI labeling to validate output quality for clinicians.",
+      "Built ETL pipelines on AWS (S3, Glue, Redshift, Lambda) with PySpark, plus Kafka streaming between backend and ML services, processing clinical data using HL7 and FHIR standards.",
+      "Added generative AI features with GPT-3, prompt templates, LangChain, and the Pinecone vector database, using Scale AI labeling to validate output quality for clinicians.",
+      "Deployed backend and model services on AWS Lambda and Elastic Beanstalk, with data stored in S3 and modeled in Redshift for reporting to providers, insurers, and clinical teams.",
     ],
   },
   {
     role: "Founding Engineer (Part Time)",
     company: "4142 Limited",
-    period: "",
+    period: "Oct 2024 - Apr 2026",
     location: "London, United Kingdom",
     bullets: [
       "Founding engineer of a startup valued at ~£8M, building four AI products (Squidgy, FanatiQ, YEAA, Handled).",
-      "Built the Squidgy agentic platform (Python, PostgreSQL, Supabase, n8n, MCP), helping win 5 paying clients across the UK and Australia and supporting partnerships with NatWest.",
+      "Built the Squidgy agentic platform (Python, PostgreSQL, Supabase, n8n, MCP), helping win 5 paying clients across the UK and Australia and supporting partnerships with NatWest and a bounty-based agentic freelancer platform.",
       "Delivered ElevenLabs voice agents and GoHighLevel sales funnels for clients, generating qualified leads and cutting turnaround times.",
     ],
   },
