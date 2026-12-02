@@ -11,8 +11,12 @@ import {
   ThumbsUp,
   ThumbsDown,
   Send,
+  Mail,
+  Phone,
 } from "lucide-react";
 import { FIT_ANALYZER_URL } from "../config";
+import { profile } from "../data/resume";
+import { gmailComposeUrl } from "../lib/links";
 
 const FEEDBACK_URL = FIT_ANALYZER_URL.replace(/\/analyze$/, "/feedback");
 
@@ -197,6 +201,36 @@ export default function RecruiterModal({ onClose }: { onClose: () => void }) {
               <p className="mt-3 rounded-lg bg-rose-50 p-3 text-sm text-rose-600 dark:bg-rose-500/10 dark:text-rose-400">
                 {error}
               </p>
+            )}
+
+            {(error || rateLimited) && (
+              <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm dark:border-amber-500/30 dark:bg-amber-500/10">
+                <p className="text-amber-800 dark:text-amber-300">
+                  Tool acting up? Don't let that stop you — reach me directly and I'll get back to you.
+                </p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <a
+                    href={gmailComposeUrl(
+                      profile.email,
+                      "Tried your fit-analyzer tool",
+                      `Hi Somasekhar,\n\nI tried using the fit-analyzer tool on your site, but ${
+                        rateLimited ? "it hit a usage limit" : "it ran into an error"
+                      }.\n\n${value.trim() ? `Here's what I was checking:\n${value.trim()}\n\n` : ""}Wanted to connect anyway.`
+                    )}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-amber-700"
+                  >
+                    <Mail size={13} /> Email me
+                  </a>
+                  <a
+                    href={`tel:${profile.phone.replace(/\s+/g, "")}`}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 px-3 py-1.5 text-xs font-semibold text-amber-800 transition hover:bg-amber-100 dark:border-amber-500/40 dark:text-amber-300 dark:hover:bg-amber-500/10"
+                  >
+                    <Phone size={13} /> Call / text me
+                  </a>
+                </div>
+              </div>
             )}
 
             <button
