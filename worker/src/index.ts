@@ -315,18 +315,22 @@ function isAdminAuthed(request: Request, env: Env): boolean {
 async function routeRequest(request: Request, env: Env): Promise<Response> {
   const origin = request.headers.get("Origin");
   const url = new URL(request.url);
+  // A Worker Route on somaaddakula.com/api/* makes the fit-analyzer same-origin
+  // with the site (avoids in-app browsers blocking cross-origin requests), so
+  // strip that prefix before matching the routes below.
+  const pathname = url.pathname.startsWith("/api/") ? url.pathname.slice(4) : url.pathname;
 
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: corsHeaders(origin) });
   }
 
-  if (url.pathname === "/admin" && request.method === "GET") {
+  if (pathname === "/admin" && request.method === "GET") {
     return new Response(renderAdminPage(), {
       headers: { "Content-Type": "text/html; charset=utf-8" },
     });
   }
 
-  if (url.pathname === "/stats" && request.method === "GET") {
+  if (pathname === "/stats" && request.method === "GET") {
     if (!isAdminAuthed(request, env)) {
       return json({ error: "Unauthorized." }, 401, origin);
     }
@@ -338,11 +342,11 @@ async function routeRequest(request: Request, env: Env): Promise<Response> {
     }
   }
 
-  if (url.pathname === "/analyze" && request.method === "POST") {
+  if (pathname === "/analyze" && request.method === "POST") {
     return handleAnalyze(request, env, origin);
   }
 
-  if (url.pathname === "/feedback" && request.method === "POST") {
+  if (pathname === "/feedback" && request.method === "POST") {
     return handleFeedback(request, env, origin);
   }
 
