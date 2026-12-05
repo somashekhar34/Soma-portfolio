@@ -84,7 +84,7 @@ export default function RecruiterModal({ onClose }: { onClose: () => void }) {
       setResult(data as FitResult);
     } catch (e) {
       const message = e instanceof Error ? e.message : "";
-      if (/fetch|network|failed to fetch/i.test(message) || !message) {
+      if (/fetch|network|load failed/i.test(message) || !message) {
         setError("Couldn't reach the analysis service. Please try again in a moment.");
       } else {
         setError(message);
