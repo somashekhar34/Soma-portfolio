@@ -106,6 +106,7 @@ export const testimonials: Testimonial[] = [
     names: "Seth Ward",
     company: "4142 Limited",
     note: "Worked together at 4142 Limited, where I helped build Squidgy, an agentic automation platform that helped win paying clients across the UK and Australia.",
+    avatar: "testimonials/seth-avatar.jpg",
   },
   {
     names: "Farhad & Jerome Divecha",
