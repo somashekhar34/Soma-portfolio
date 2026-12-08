@@ -118,6 +118,7 @@ export const testimonials: Testimonial[] = [
     names: "Jeremy Chen",
     company: "Blastmymarket",
     note: "Worked together at Blastmymarket, where I built a browser extension and virtual handset with real-time engagement analytics.",
+    avatar: "testimonials/jeremy-avatar.jpg",
   },
   {
     names: "Ovi Corton",
