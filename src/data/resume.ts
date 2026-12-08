@@ -83,6 +83,7 @@ export type Testimonial = {
   video?: string;
   poster?: string;
   avatar?: string;
+  noVideoPlanned?: boolean;
 };
 
 export type WrittenTestimonial = {
@@ -119,6 +120,7 @@ export const testimonials: Testimonial[] = [
     company: "Blastmymarket",
     note: "Worked together at Blastmymarket, where I built a browser extension and virtual handset with real-time engagement analytics.",
     avatar: "testimonials/jeremy-avatar.jpg",
+    noVideoPlanned: true,
   },
   {
     names: "Ovi Corton",

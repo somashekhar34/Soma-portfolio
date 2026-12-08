@@ -43,7 +43,7 @@ function TestimonialCard({ t }: { t: Testimonial }) {
         >
           <source src={`${import.meta.env.BASE_URL}${t.video}`} type="video/mp4" />
         </video>
-      ) : (
+      ) : t.noVideoPlanned ? null : (
         <div className="mt-2 flex items-center gap-1.5 rounded-full border border-dashed border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-400 dark:border-slate-700 dark:text-slate-500">
           <Video size={13} />
           Video testimonial coming soon
