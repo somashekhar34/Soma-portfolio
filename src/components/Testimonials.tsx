@@ -53,7 +53,17 @@ function TestimonialCard({ t }: { t: Testimonial }) {
   );
 }
 
-function WrittenTestimonialCard({ name, company, quote }: { name: string; company: string; quote: string }) {
+function WrittenTestimonialCard({
+  name,
+  company,
+  quote,
+  logo,
+}: {
+  name: string;
+  company: string;
+  quote: string;
+  logo?: string;
+}) {
   return (
     <div className="card relative mx-auto max-w-2xl overflow-hidden p-8 text-left sm:p-10">
       <Quote
@@ -67,9 +77,17 @@ function WrittenTestimonialCard({ name, company, quote }: { name: string; compan
         “{quote}”
       </p>
       <div className="relative mt-6 flex items-center gap-3 border-t border-slate-200 pt-5 dark:border-slate-800">
-        <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-gradient-to-br from-accent-500 to-cyan-400 text-sm font-bold text-white">
-          {initials(name)}
-        </span>
+        {logo ? (
+          <img
+            src={`${import.meta.env.BASE_URL}${logo}`}
+            alt={company}
+            className="h-11 w-11 flex-none rounded-full object-cover"
+          />
+        ) : (
+          <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-gradient-to-br from-accent-500 to-cyan-400 text-sm font-bold text-white">
+            {initials(name)}
+          </span>
+        )}
         <div>
           <p className="font-semibold text-slate-900 dark:text-white">{name}</p>
           <p className="text-xs font-medium text-accent-600 dark:text-accent-400">{company}</p>
@@ -138,7 +156,7 @@ export default function Testimonials() {
           <p className="section-heading text-center">A Note From a Client</p>
           <div className="mt-6 space-y-6">
             {writtenTestimonials.map((w) => (
-              <WrittenTestimonialCard key={w.name} name={w.name} company={w.company} quote={w.quote} />
+              <WrittenTestimonialCard key={w.name} name={w.name} company={w.company} quote={w.quote} logo={w.logo} />
             ))}
           </div>
         </div>

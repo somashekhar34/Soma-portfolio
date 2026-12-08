@@ -90,12 +90,14 @@ export type WrittenTestimonial = {
   name: string;
   company: string;
   quote: string;
+  logo?: string;
 };
 
 export const writtenTestimonials: WrittenTestimonial[] = [
   {
     name: "Andy Serafine",
     company: "Hot Brass Orlando",
+    logo: "logos/hotbrass-mark.png",
     quote:
       "It was a pleasure working with Soma on the development of my company's website. He demonstrated excellent technical knowledge, was extremely responsive, and consistently implemented changes quickly and effectively. I'm very impressed with the quality of his work and professionalism. I highly recommend Soma and believe he would be a valuable asset to any organization or project.",
   },
