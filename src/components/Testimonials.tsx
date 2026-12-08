@@ -125,6 +125,17 @@ export default function Testimonials() {
         </p>
       </div>
 
+      {writtenTestimonials.length > 0 && (
+        <div className="mx-auto mt-10 max-w-5xl px-6">
+          <p className="section-heading text-center">A Note From a Client</p>
+          <div className="mt-6 space-y-6">
+            {writtenTestimonials.map((w) => (
+              <WrittenTestimonialCard key={w.name} name={w.name} company={w.company} quote={w.quote} />
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="relative mt-12">
         <button
           aria-label="Scroll left"
@@ -162,17 +173,6 @@ export default function Testimonials() {
           </div>
         </div>
       </div>
-
-      {writtenTestimonials.length > 0 && (
-        <div className="mx-auto mt-14 max-w-5xl px-6">
-          <p className="section-heading text-center">A Note From a Client</p>
-          <div className="mt-6 space-y-6">
-            {writtenTestimonials.map((w) => (
-              <WrittenTestimonialCard key={w.name} name={w.name} company={w.company} quote={w.quote} />
-            ))}
-          </div>
-        </div>
-      )}
     </section>
   );
 }
