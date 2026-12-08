@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
-import { ChevronLeft, ChevronRight, Video } from "lucide-react";
-import { testimonials, type Testimonial } from "../data/resume";
+import { ChevronLeft, ChevronRight, Quote, Video } from "lucide-react";
+import { testimonials, writtenTestimonials, type Testimonial } from "../data/resume";
 
 const CARD_STEP = 340;
 
@@ -41,6 +41,32 @@ function TestimonialCard({ t }: { t: Testimonial }) {
           Video testimonial coming soon
         </div>
       )}
+    </div>
+  );
+}
+
+function WrittenTestimonialCard({ name, company, quote }: { name: string; company: string; quote: string }) {
+  return (
+    <div className="card relative mx-auto max-w-2xl overflow-hidden p-8 text-left sm:p-10">
+      <Quote
+        size={88}
+        strokeWidth={0}
+        fill="currentColor"
+        aria-hidden
+        className="pointer-events-none absolute -left-3 -top-4 text-accent-500/10 dark:text-accent-400/10"
+      />
+      <p className="relative text-balance text-lg italic leading-relaxed text-slate-700 dark:text-slate-200">
+        “{quote}”
+      </p>
+      <div className="relative mt-6 flex items-center gap-3 border-t border-slate-200 pt-5 dark:border-slate-800">
+        <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-gradient-to-br from-accent-500 to-cyan-400 text-sm font-bold text-white">
+          {initials(name)}
+        </span>
+        <div>
+          <p className="font-semibold text-slate-900 dark:text-white">{name}</p>
+          <p className="text-xs font-medium text-accent-600 dark:text-accent-400">{company}</p>
+        </div>
+      </div>
     </div>
   );
 }
@@ -136,6 +162,17 @@ export default function Testimonials() {
           </div>
         </div>
       </div>
+
+      {writtenTestimonials.length > 0 && (
+        <div className="mx-auto mt-14 max-w-5xl px-6">
+          <p className="section-heading text-center">A Note From a Client</p>
+          <div className="mt-6 space-y-6">
+            {writtenTestimonials.map((w) => (
+              <WrittenTestimonialCard key={w.name} name={w.name} company={w.company} quote={w.quote} />
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }
