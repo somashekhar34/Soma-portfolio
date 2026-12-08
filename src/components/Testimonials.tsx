@@ -17,9 +17,17 @@ function initials(name: string) {
 function TestimonialCard({ t }: { t: Testimonial }) {
   return (
     <div className="card flex w-72 flex-none flex-col items-center gap-3 p-6 text-center sm:w-80">
-      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-accent-500 to-cyan-400 text-base font-bold text-white">
-        {initials(t.names)}
-      </span>
+      {t.avatar ? (
+        <img
+          src={`${import.meta.env.BASE_URL}${t.avatar}`}
+          alt={t.names}
+          className="h-14 w-14 flex-none rounded-full object-cover"
+        />
+      ) : (
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-accent-500 to-cyan-400 text-base font-bold text-white">
+          {initials(t.names)}
+        </span>
+      )}
       <div>
         <h3 className="font-semibold text-slate-900 dark:text-white">{t.names}</h3>
         <p className="text-xs font-medium text-accent-600 dark:text-accent-400">{t.company}</p>

@@ -82,6 +82,7 @@ export type Testimonial = {
   note: string;
   video?: string;
   poster?: string;
+  avatar?: string;
 };
 
 export type WrittenTestimonial = {
@@ -111,6 +112,7 @@ export const testimonials: Testimonial[] = [
     note: "Worked together at Accuracast as a freelance web and API developer supporting digital marketing campaigns.",
     video: "testimonials/jerome.mp4",
     poster: "testimonials/jerome-poster.jpg",
+    avatar: "testimonials/jerome-avatar.jpg",
   },
   {
     names: "Jeremy Chen",
