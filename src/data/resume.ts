@@ -126,6 +126,7 @@ export const testimonials: Testimonial[] = [
     names: "Ovi Corton",
     company: "Quick3PL",
     note: "Worked together at Quick3PL on sales outreach and logistics and supply-chain integrations with ImportYeti.",
+    avatar: "testimonials/ovi-avatar.jpg",
   },
   {
     names: "Jarrod Knowles",
