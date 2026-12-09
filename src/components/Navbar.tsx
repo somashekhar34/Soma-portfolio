@@ -10,6 +10,7 @@ const links = [
   { href: "#worked-for", label: "Worked For" },
   { href: "#contact", label: "Contact" },
   { href: "#testimonials", label: "Testimonials" },
+  { href: profile.blog, label: "Blog", external: true },
 ];
 
 export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => void }) {
@@ -42,6 +43,8 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
             <a
               key={l.href}
               href={l.href}
+              target={l.external ? "_blank" : undefined}
+              rel={l.external ? "noreferrer" : undefined}
               className="text-sm font-medium text-slate-600 transition hover:text-accent-600 dark:text-slate-300 dark:hover:text-accent-400"
             >
               {l.label}
@@ -89,6 +92,8 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
               <a
                 key={l.href}
                 href={l.href}
+                target={l.external ? "_blank" : undefined}
+                rel={l.external ? "noreferrer" : undefined}
                 onClick={() => setOpen(false)}
                 className="text-sm font-medium text-slate-700 dark:text-slate-200"
               >
