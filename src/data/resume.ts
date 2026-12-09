@@ -3,7 +3,7 @@ export const profile = {
   shortName: "Somasekhar Addakula",
   title: "Data Engineer",
   summary:
-    "Data engineer with 4+ years designing data models, warehouses, and ETL/ELT pipelines in SQL, Spark SQL, and Python on Snowflake, Databricks, AWS (Redshift, S3, Glue, Lambda), and GCP (BigQuery). I build customer service and support data, including a production Contact Center AI agent for service calls; security and fraud data intelligence with risk flags, anomaly detection, and access controls; and generative AI, agentic AI, and knowledge-graph data foundations. I own data quality, monitoring, on-call incident response, and root-cause analysis, follow security and compliance standards, and mentor engineers.",
+    "Data engineer with 4+ years designing data models, warehouses, and ETL/ELT pipelines in SQL, Spark SQL, and Python on Snowflake, Databricks, AWS (Redshift, S3, Glue, Lambda), and GCP (BigQuery). I build customer service and support data, including a production Contact Center AI agent for service calls; security and fraud data intelligence with risk flags, anomaly detection, and access controls; and generative AI, agentic AI, and knowledge-graph data foundations. I own data quality, monitoring, on-call incident response, and root-cause analysis, follow security and compliance standards, work in Agile/Scrum teams, and mentor engineers.",
   location: "United States",
   email: "somasekhar.addakula@gmail.com",
   phone: "+1 716 604 4029",

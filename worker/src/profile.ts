@@ -14,7 +14,8 @@ customer service and support data (including a production Contact Center AI agen
 service calls), security and fraud data intelligence with risk flags and anomaly
 detection, and generative AI / agentic AI / knowledge-graph data foundations. Owns data
 quality, monitoring, on-call incident response, root-cause analysis, security and
-compliance standards, and mentors engineers.
+compliance standards, and mentors engineers. Works in Agile/Scrum teams (sprint planning,
+standups, backlog grooming, retros) at every role listed below.
 
 SKILLS:
 Languages & SQL: Python, SQL, PySpark, Spark SQL, TypeScript, JavaScript, C, BigQuery TVFs, MERGE/UPDATE DML
