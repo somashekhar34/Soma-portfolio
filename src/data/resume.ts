@@ -207,7 +207,7 @@ export const skillGroups: SkillGroup[] = [
 export type ExperienceItem = {
   role: string;
   company: string;
-  period: string;
+  period?: string;
   location: string;
   bullets: string[];
 };
@@ -255,7 +255,6 @@ export const experience: ExperienceItem[] = [
   {
     role: "Founding Engineer (Part Time)",
     company: "4142 Limited",
-    period: "Oct 2024 - Apr 2026",
     location: "London, United Kingdom",
     bullets: [
       "Founding engineer of a startup valued at ~£8M, building four AI products (Squidgy, FanatiQ, YEAA, Handled).",
