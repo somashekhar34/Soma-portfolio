@@ -5,7 +5,7 @@ export const CANDIDATE_CONTEXT = `
 Name: Somasekhar Addakula
 Title: Data Engineer
 Certification: Google Cloud Professional Data Engineer
-Education: MS in Data Science, State University of New York at Buffalo (GPA 3.75)
+Education: MS in Data Science, State University of New York at Buffalo (GPA 3.75); BS in Computer Science
 
 SUMMARY:
 Data engineer with 4+ years designing data models, warehouses, and ETL/ELT pipelines
