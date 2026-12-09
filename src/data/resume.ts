@@ -139,6 +139,8 @@ export const testimonials: Testimonial[] = [
     company: "True Colors",
     note: "Worked together at True Colors, where I built app features for the dating platform.",
     avatar: "testimonials/jarrod-avatar.jpg",
+    video: "testimonials/jarrod.mp4",
+    poster: "testimonials/jarrod-poster.jpg",
   },
   {
     names: "Aaron & Andy",
