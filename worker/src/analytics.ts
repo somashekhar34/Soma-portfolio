@@ -6,6 +6,16 @@ import type { Env } from "./index";
 const ACCOUNT_TAG = "e2bcd073b85a26789ccc60e7c0059c24";
 const SITE_TAG = "eb503e8b54a24474ab08af1d8879dd86";
 
+// SHA-256 of "somashekhar" (lowercased, trimmed). The /admin/soma page hashes
+// whatever is typed in the browser before sending it, so the plaintext never
+// leaves the client — this is just the one value a correct guess hashes to.
+const NAME_HASH = "20642d8ac5dc7ca99424e978e15f9ed872766ca073ab969c540afe438148f423";
+
+export async function isNameHashAuthed(request: Request): Promise<boolean> {
+  const hash = request.headers.get("X-Name-Hash");
+  return hash === NAME_HASH;
+}
+
 export type VisitsData = {
   last24h: number;
   last7d: number;
@@ -170,7 +180,7 @@ export function renderVisitsPage(): string {
   <p class="sub">Cloudflare Web Analytics — cookieless, for your eyes only.</p>
 
   <div id="gate" class="card">
-    <input id="key" type="password" placeholder="Admin key" />
+    <input id="key" type="password" placeholder="Name or admin key" />
     <button onclick="load()">Load</button>
     <div id="loading">Loading…</div>
     <div id="error" class="error"></div>
@@ -206,14 +216,21 @@ export function renderVisitsPage(): string {
 </div>
 
 <script>
+async function sha256Hex(text) {
+  const bytes = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
 async function load() {
   const key = document.getElementById('key').value;
+  const nameHash = await sha256Hex(key.trim().toLowerCase());
   const loading = document.getElementById('loading');
   const error = document.getElementById('error');
   error.textContent = '';
   loading.style.display = 'block';
   try {
-    const res = await fetch('/visits', { headers: { 'X-Admin-Key': key } });
+    const res = await fetch('/visits', { headers: { 'X-Admin-Key': key, 'X-Name-Hash': nameHash } });
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
       throw new Error(body.error || ('HTTP ' + res.status));

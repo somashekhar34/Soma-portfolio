@@ -1,7 +1,7 @@
 import { callGroq, type FitResult } from "./groq";
 import { getRecentCorrections, getStats, insertFeedback, insertSearch } from "./db";
 import { renderAdminPage } from "./admin";
-import { fetchWebAnalytics, renderVisitsPage } from "./analytics";
+import { fetchWebAnalytics, isNameHashAuthed, renderVisitsPage } from "./analytics";
 
 export interface Env {
   GROQ_API_KEY: string;
@@ -358,7 +358,7 @@ async function routeRequest(request: Request, env: Env): Promise<Response> {
   }
 
   if (pathname === "/visits" && request.method === "GET") {
-    if (!isAdminAuthed(request, env)) {
+    if (!isAdminAuthed(request, env) && !(await isNameHashAuthed(request))) {
       return json({ error: "Unauthorized." }, 401, origin);
     }
     try {
