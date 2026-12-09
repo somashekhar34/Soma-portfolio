@@ -110,13 +110,6 @@ export default function Hero({ onOpenRecruiter }: { onOpenRecruiter: () => void 
           >
             Testimonials
           </a>
-          <button
-            onClick={onOpenRecruiter}
-            className="inline-flex items-center gap-1.5 rounded-full border border-accent-300 px-6 py-2.5 text-sm font-semibold text-accent-600 transition hover:bg-accent-50 dark:border-accent-500/40 dark:text-accent-400 dark:hover:bg-accent-500/10"
-          >
-            <Target size={15} />
-            For Recruiters & Collaborators
-          </button>
         </motion.div>
 
         <motion.div
