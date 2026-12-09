@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Mail, Phone, Sparkles, Target } from "lucide-react";
+import { ArrowDown, FileDown, Mail, Phone, Target } from "lucide-react";
 import { profile } from "../data/resume";
 import { gmailComposeUrl } from "../lib/links";
 import { LinkedinIcon } from "./icons";
@@ -35,16 +35,18 @@ export default function Hero({ onOpenRecruiter }: { onOpenRecruiter: () => void 
           </motion.button>
         </div>
 
-        <motion.div
+        <motion.a
           custom={0}
           initial="hidden"
           animate="show"
           variants={fadeUp}
-          className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent-200 bg-accent-50 px-4 py-1.5 text-xs font-medium text-accent-700 dark:border-accent-500/30 dark:bg-accent-500/10 dark:text-accent-300"
+          href={`${import.meta.env.BASE_URL}${profile.resumeFile}?v=${profile.resumeVersion}`}
+          download
+          className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent-200 bg-accent-50 px-4 py-1.5 text-xs font-medium text-accent-700 transition hover:border-accent-400 dark:border-accent-500/30 dark:bg-accent-500/10 dark:text-accent-300"
         >
-          <Sparkles size={14} />
-          Google Cloud Professional Data Engineer
-        </motion.div>
+          <FileDown size={14} />
+          Download Resume
+        </motion.a>
 
         <motion.h1
           custom={1}
