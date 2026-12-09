@@ -161,6 +161,13 @@ async function fetchJobTextFromUrl(url: string): Promise<string> {
     throw new Error("Only http(s) URLs are supported.");
   }
 
+  // Query strings on job links are almost always tracking/referral params
+  // (utm_*, source, session ids, etc.) — never part of the job content, and
+  // sometimes trigger a heavier personalized page render. Strip them so we
+  // always fetch the plain job page.
+  parsed.search = "";
+  parsed.hash = "";
+
   const apiText = (await fetchViaWorkdayApi(parsed)) || (await fetchViaGreenhouseApi(parsed));
   if (apiText) return apiText;
 

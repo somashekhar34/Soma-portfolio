@@ -1,7 +1,10 @@
 import { CANDIDATE_CONTEXT } from "./profile";
 import type { Env } from "./index";
 
-const MAX_JOB_TEXT_CHARS = 12000;
+// Kept well under this Groq account's 8000 tokens/minute limit — large job
+// pages (lots of nav/boilerplate text before the real content) can otherwise
+// push a single request's prompt + completion over that cap.
+const MAX_JOB_TEXT_CHARS = 6000;
 const MODEL = "openai/gpt-oss-120b";
 
 export type FitResult = {
@@ -104,7 +107,7 @@ export async function callGroq(
       messages: [{ role: "user", content: buildPrompt(jobText, corrections) }],
       response_format: { type: "json_object" },
       temperature: 0.3,
-      max_tokens: 1500,
+      max_tokens: 1200,
     }),
   });
 
