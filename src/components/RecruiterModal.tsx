@@ -121,14 +121,14 @@ export default function RecruiterModal({ onClose }: { onClose: () => void }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-950/60 px-4 py-10 backdrop-blur-sm sm:items-center"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+        className="flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
       >
-        <div className="flex items-start justify-between">
+        <div className="flex flex-none items-start justify-between border-b border-slate-100 p-6 pb-4 dark:border-slate-800">
           <div>
             <div className="flex items-center gap-1.5 text-accent-600 dark:text-accent-400">
               <Sparkles size={16} />
@@ -147,6 +147,7 @@ export default function RecruiterModal({ onClose }: { onClose: () => void }) {
           </button>
         </div>
 
+        <div className="overflow-y-auto p-6 pt-4">
         {!result && (
           <>
             <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
@@ -285,6 +286,32 @@ export default function RecruiterModal({ onClose }: { onClose: () => void }) {
               "{result.pitch}"
             </blockquote>
 
+            <div className="mt-4 rounded-xl border border-accent-200 bg-accent-50 p-3 text-center dark:border-accent-500/20 dark:bg-accent-500/10">
+              <p className="text-sm font-medium text-accent-800 dark:text-accent-300">
+                Like what you see? Let's talk directly.
+              </p>
+              <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+                <a
+                  href={gmailComposeUrl(
+                    profile.email,
+                    "Let's talk — saw my fit score on your site",
+                    `Hi Somasekhar,\n\nI ran your fit-analyzer tool and scored ${result.score}/100 (${result.verdict}). I'd like to connect about an opportunity.`
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-accent-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-accent-700"
+                >
+                  <Mail size={13} /> Email me
+                </a>
+                <a
+                  href={`tel:${profile.phone.replace(/\s+/g, "")}`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-accent-300 px-3 py-1.5 text-xs font-semibold text-accent-800 transition hover:bg-accent-100 dark:border-accent-500/40 dark:text-accent-300 dark:hover:bg-accent-500/10"
+                >
+                  <Phone size={13} /> Call / text me
+                </a>
+              </div>
+            </div>
+
             <div className="mt-4 rounded-xl bg-slate-50 p-3 dark:bg-slate-800/50">
               {feedbackState === "sent" && (
                 <p className="text-center text-sm text-slate-500 dark:text-slate-400">
@@ -342,6 +369,7 @@ export default function RecruiterModal({ onClose }: { onClose: () => void }) {
             </button>
           </div>
         )}
+        </div>
       </div>
     </div>
   );
