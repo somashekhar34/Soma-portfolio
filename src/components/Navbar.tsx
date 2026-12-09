@@ -58,7 +58,7 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
             Work With Me
           </button>
           <a
-            href={`${import.meta.env.BASE_URL}${profile.resumeFile}`}
+            href={`${import.meta.env.BASE_URL}${profile.resumeFile}?v=${profile.resumeVersion}`}
             download
             className="hidden items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-accent-400 hover:text-accent-600 sm:inline-flex dark:border-slate-700 dark:text-slate-200 dark:hover:border-accent-400 dark:hover:text-accent-400"
           >
@@ -96,7 +96,7 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
               </a>
             ))}
             <a
-              href={`${import.meta.env.BASE_URL}${profile.resumeFile}`}
+              href={`${import.meta.env.BASE_URL}${profile.resumeFile}?v=${profile.resumeVersion}`}
               download
               className="flex items-center gap-1.5 text-sm font-medium text-accent-600 dark:text-accent-400"
             >

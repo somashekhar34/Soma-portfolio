@@ -11,6 +11,9 @@ export const profile = {
   linkedin: "https://linkedin.com/in/somasekhar-addakula",
   blog: "https://somashekhar34.blogspot.com",
   resumeFile: "resume/Somasekhar_Addakula_Resume.pdf",
+  // Bump this whenever the resume PDF is replaced so browsers/CDNs don't
+  // keep serving a cached copy from the same URL.
+  resumeVersion: "2026-12-09",
   badges: ["Google Cloud Professional Data Engineer", "4+ Years Experience"],
 };
 
