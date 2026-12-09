@@ -92,7 +92,7 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
       </nav>
 
       {open && (
-        <div className="border-t border-slate-200 bg-white px-6 py-4 md:hidden dark:border-slate-800 dark:bg-slate-950">
+        <div className="absolute inset-x-0 top-full border-t border-slate-200 bg-white px-6 py-4 shadow-lg md:hidden dark:border-slate-800 dark:bg-slate-950">
           <div className="flex flex-col gap-4">
             {links.map((l) => (
               <a
