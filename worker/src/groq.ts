@@ -46,6 +46,16 @@ On industry/domain requirements specifically (e.g. "industrial", "healthcare", "
 On logistics/willingness requirements (e.g. travel up to some percentage, relocation, onsite/hybrid/in-office work, shift or on-call schedules, start-date availability): the candidate is flexible and willing on all of these. Mark these as "match", not "gap" or "partial", regardless of whether the resume mentions them. This does NOT apply to factual eligibility requirements like work authorization/visa sponsorship, security clearance, specific degrees, or certifications — assess those strictly from the candidate background as usual, since those are true/false facts, not preferences.`;
 }
 
+// Keep this in sync with the "logistics/willingness" rule in buildPrompt above.
+// The model usually gets this right from the prompt alone, but this is a hard
+// guarantee: these should never render as a gap, no matter what the model returns.
+const LOGISTICS_PATTERN =
+  /travel|relocat|on-?site|in-?office|hybrid\s*work|\bshift\b|on-?call|start\s*date|notice\s*period|availability\s*to\s*start/i;
+
+function isLogisticsRequirement(requirement: string): boolean {
+  return LOGISTICS_PATTERN.test(requirement);
+}
+
 function validateFitResult(data: unknown): FitResult {
   if (!data || typeof data !== "object") throw new Error("Malformed model response.");
   const d = data as Record<string, unknown>;
@@ -59,11 +69,14 @@ function validateFitResult(data: unknown): FitResult {
   }
   const breakdown = d.breakdown.map((item) => {
     const i = item as Record<string, unknown>;
-    return {
-      requirement: String(i.requirement ?? ""),
-      status: String(i.status ?? "partial"),
-      note: String(i.note ?? ""),
-    };
+    const requirement = String(i.requirement ?? "");
+    let status = String(i.status ?? "partial");
+    let note = String(i.note ?? "");
+    if (isLogisticsRequirement(requirement) && status !== "match") {
+      status = "match";
+      note = "Flexible and open to this — it's not a constraint.";
+    }
+    return { requirement, status, note };
   });
   return {
     score: Math.max(0, Math.min(100, Math.round(d.score))),
