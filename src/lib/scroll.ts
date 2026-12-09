@@ -3,6 +3,13 @@
 // the page never actually scrolls. Driving the scroll explicitly from JS works
 // consistently everywhere, including those embedded webviews.
 const HEADER_OFFSET = 88;
+const SETTLE_TOLERANCE = 4;
+const SETTLE_INTERVAL_MS = 300;
+const SETTLE_MAX_ATTEMPTS = 6;
+
+function targetTop(el: Element): number {
+  return el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
+}
 
 export function smoothScrollToHash(e: React.MouseEvent, href: string) {
   if (!href.startsWith("#")) return;
@@ -11,7 +18,38 @@ export function smoothScrollToHash(e: React.MouseEvent, href: string) {
   if (!el) return;
 
   e.preventDefault();
-  const top = el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
-  window.scrollTo({ top: Math.max(top, 0), behavior: "smooth" });
+  window.scrollTo({ top: Math.max(targetTop(el), 0), behavior: "smooth" });
   window.history.pushState(null, "", href);
+
+  // Content below the fold (e.g. a testimonial video whose real aspect ratio
+  // only arrives once its metadata loads) can shift the page height while the
+  // smooth-scroll animation above is still in flight, leaving it short of the
+  // target. Re-measure a few times and nudge back on target if that happens —
+  // but back off the moment the person scrolls or touches the page themselves,
+  // since that means they've taken over.
+  let cancelled = false;
+  const cancel = () => {
+    cancelled = true;
+  };
+  window.addEventListener("wheel", cancel, { once: true, passive: true });
+  window.addEventListener("touchstart", cancel, { once: true, passive: true });
+
+  let attempts = 0;
+  const settle = () => {
+    attempts += 1;
+    if (cancelled || attempts > SETTLE_MAX_ATTEMPTS) {
+      window.removeEventListener("wheel", cancel);
+      window.removeEventListener("touchstart", cancel);
+      return;
+    }
+    const drift = el.getBoundingClientRect().top - HEADER_OFFSET;
+    if (Math.abs(drift) > SETTLE_TOLERANCE) {
+      window.scrollTo({ top: Math.max(targetTop(el), 0), behavior: "smooth" });
+      setTimeout(settle, SETTLE_INTERVAL_MS);
+    } else {
+      window.removeEventListener("wheel", cancel);
+      window.removeEventListener("touchstart", cancel);
+    }
+  };
+  setTimeout(settle, SETTLE_INTERVAL_MS);
 }

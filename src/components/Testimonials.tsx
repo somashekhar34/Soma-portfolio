@@ -39,7 +39,7 @@ function TestimonialCard({ t }: { t: Testimonial }) {
           playsInline
           preload="metadata"
           poster={t.poster ? `${import.meta.env.BASE_URL}${t.poster}` : undefined}
-          className="mt-2 max-h-64 w-full rounded-xl bg-black object-contain"
+          className="mt-2 aspect-video max-h-64 w-full rounded-xl bg-black object-contain"
         >
           <source src={`${import.meta.env.BASE_URL}${t.video}`} type="video/mp4" />
         </video>
