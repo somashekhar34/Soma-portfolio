@@ -39,7 +39,9 @@ Respond with ONLY a JSON object (no markdown, no commentary) matching exactly th
   "pitch": "<a short, honest, specific 2-4 sentence pitch for why this candidate suits the role, written in third person, grounded only in what's in the candidate background above>"
 }
 
-Include 4 to 7 items in "breakdown", covering the most important requirements in the job post. Never invent experience the candidate doesn't have. If the role is a poor fit, say so plainly in the verdict and pitch rather than forcing a positive spin.`;
+Include 4 to 7 items in "breakdown", covering the most important requirements in the job post. Never invent experience the candidate doesn't have. If the role is a poor fit, say so plainly in the verdict and pitch rather than forcing a positive spin.
+
+On industry/domain requirements specifically (e.g. "industrial", "healthcare", "fintech", "manufacturing" experience): the candidate's data engineering skills (pipelines, ETL, data modeling, AI/agent systems) are domain-agnostic and transfer across industries. Do not mark a domain-specific requirement as a hard "gap" just because that exact industry name isn't in the candidate background — instead use "partial" and note that the underlying technical skills transfer, while being honest that they haven't worked in that specific industry yet. Never claim the candidate has direct experience in an industry that isn't in their background — that would be inaccurate and must not happen.`;
 }
 
 function validateFitResult(data: unknown): FitResult {
