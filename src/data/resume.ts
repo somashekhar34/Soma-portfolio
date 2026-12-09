@@ -13,7 +13,7 @@ export const profile = {
   resumeFile: "resume/Somasekhar_Addakula_Resume.pdf",
   // Bump this whenever the resume PDF is replaced so browsers/CDNs don't
   // keep serving a cached copy from the same URL.
-  resumeVersion: "2026-12-09",
+  resumeVersion: "2026-12-09-2",
   badges: ["Google Cloud Professional Data Engineer", "4+ Years Experience"],
 };
 
