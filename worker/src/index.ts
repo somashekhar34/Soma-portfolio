@@ -1,10 +1,12 @@
 import { callGroq, type FitResult } from "./groq";
 import { getRecentCorrections, getStats, insertFeedback, insertSearch } from "./db";
 import { renderAdminPage } from "./admin";
+import { fetchWebAnalytics, renderVisitsPage } from "./analytics";
 
 export interface Env {
   GROQ_API_KEY: string;
   ADMIN_KEY: string;
+  CF_ANALYTICS_TOKEN: string;
   RATE_LIMIT: KVNamespace;
   DB: D1Database;
 }
@@ -346,6 +348,24 @@ async function routeRequest(request: Request, env: Env): Promise<Response> {
       return json(stats, 200, origin);
     } catch (e) {
       return json({ error: (e as Error).message || "Failed to load stats." }, 500, origin);
+    }
+  }
+
+  if (pathname === "/admin/soma" && request.method === "GET") {
+    return new Response(renderVisitsPage(), {
+      headers: { "Content-Type": "text/html; charset=utf-8" },
+    });
+  }
+
+  if (pathname === "/visits" && request.method === "GET") {
+    if (!isAdminAuthed(request, env)) {
+      return json({ error: "Unauthorized." }, 401, origin);
+    }
+    try {
+      const visits = await fetchWebAnalytics(env);
+      return json(visits, 200, origin);
+    } catch (e) {
+      return json({ error: (e as Error).message || "Failed to load visits." }, 500, origin);
     }
   }
 
