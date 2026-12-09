@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Moon, Sun, Menu, X, FileDown, Target } from "lucide-react";
 import { useTheme } from "../hooks/useTheme";
 import { profile } from "../data/resume";
+import { smoothScrollToHash } from "../lib/scroll";
 
 const links = [
   { href: "#about", label: "About" },
@@ -34,7 +35,11 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
       }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#top" className="font-semibold tracking-tight text-slate-900 dark:text-white">
+        <a
+          href="#top"
+          onClick={(e) => smoothScrollToHash(e, "#top")}
+          className="font-semibold tracking-tight text-slate-900 dark:text-white"
+        >
           Soma<span className="text-accent-500">.</span>
         </a>
 
@@ -45,6 +50,7 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
               href={l.href}
               target={l.external ? "_blank" : undefined}
               rel={l.external ? "noreferrer" : undefined}
+              onClick={l.external ? undefined : (e) => smoothScrollToHash(e, l.href)}
               className="text-sm font-medium text-slate-600 transition hover:text-accent-600 dark:text-slate-300 dark:hover:text-accent-400"
             >
               {l.label}
@@ -94,7 +100,10 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
                 href={l.href}
                 target={l.external ? "_blank" : undefined}
                 rel={l.external ? "noreferrer" : undefined}
-                onClick={() => setOpen(false)}
+                onClick={(e) => {
+                  setOpen(false);
+                  if (!l.external) smoothScrollToHash(e, l.href);
+                }}
                 className="text-sm font-medium text-slate-700 dark:text-slate-200"
               >
                 {l.label}

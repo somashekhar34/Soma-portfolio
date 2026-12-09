@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowDown, FileDown, Mail, Phone, Sparkles, Target } from "lucide-react";
 import { profile } from "../data/resume";
 import { gmailComposeUrl } from "../lib/links";
+import { smoothScrollToHash } from "../lib/scroll";
 import { LinkedinIcon } from "./icons";
 
 const fadeUp = {
@@ -101,24 +102,28 @@ export default function Hero({ onOpenRecruiter }: { onOpenRecruiter: () => void 
         >
           <a
             href="#contact"
+            onClick={(e) => smoothScrollToHash(e, "#contact")}
             className="rounded-full border border-slate-300 px-6 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-accent-400 hover:text-accent-600 dark:border-slate-700 dark:text-slate-200 dark:hover:border-accent-400 dark:hover:text-accent-400"
           >
             Get in Touch
           </a>
           <a
             href="#experience"
+            onClick={(e) => smoothScrollToHash(e, "#experience")}
             className="rounded-full border border-slate-300 px-6 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-accent-400 hover:text-accent-600 dark:border-slate-700 dark:text-slate-200 dark:hover:border-accent-400 dark:hover:text-accent-400"
           >
             Experience
           </a>
           <a
             href="#skills"
+            onClick={(e) => smoothScrollToHash(e, "#skills")}
             className="rounded-full border border-slate-300 px-6 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-accent-400 hover:text-accent-600 dark:border-slate-700 dark:text-slate-200 dark:hover:border-accent-400 dark:hover:text-accent-400"
           >
             Skills
           </a>
           <a
             href="#testimonials"
+            onClick={(e) => smoothScrollToHash(e, "#testimonials")}
             className="rounded-full border border-slate-300 px-6 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-accent-400 hover:text-accent-600 dark:border-slate-700 dark:text-slate-200 dark:hover:border-accent-400 dark:hover:text-accent-400"
           >
             Testimonials
@@ -162,6 +167,7 @@ export default function Hero({ onOpenRecruiter }: { onOpenRecruiter: () => void 
 
       <motion.a
         href="#about"
+        onClick={(e) => smoothScrollToHash(e, "#about")}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.8 }}
