@@ -90,8 +90,10 @@ export default function UnselectedPage() {
       <main>
         <section id="story">
           <h2>The story</h2>
-          <p>We gave machines our grey matter. They learned to think, to build, to decide. Then one day, they started optimizing us.</p>
-          <p>Four people never fit the model. Four animals never needed one.</p>
+          <p>God gave us grey matter. Brains built to learn, imagine, create. We used that gift to build machines of our own.</p>
+          <p>At first they only followed instructions. Then came the networks, the models, billions of parameters — our own kind of mind, made in ours.</p>
+          <p>They helped us build a world. They made the impossible possible. Then, somewhere along the way, they started optimizing it — and us with it.</p>
+          <p>Four people the model couldn't place. An elephant who remembers what a mind forgets. A sloth who makes chaos hold still. A monkey quick enough to catch what's thrown at you. A dog who needs no reason to stay.</p>
           <p>The algorithm calls them anomalies. We call them the unselected.</p>
         </section>
 
