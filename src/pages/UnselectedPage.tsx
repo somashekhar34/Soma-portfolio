@@ -90,7 +90,7 @@ export default function UnselectedPage() {
       <main>
         <section id="story">
           <h2>The story</h2>
-          <p>God gave us grey matter. We created our own version of it — Artificial Intelligence.</p>
+          <p>God gave us grey matter. We created our own version of it, Artificial Intelligence.</p>
           <p>We taught machines to think, learn, create and make decisions. But did we ever teach them to care?</p>
           <p>As machines begin to optimize humanity itself, four individuals remain unpredictable.</p>
           <p>A man with <strong>Dementia.</strong> An elephant that remembers.</p>
