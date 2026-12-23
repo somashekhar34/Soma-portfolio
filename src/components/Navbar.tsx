@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { Moon, Sun, Menu, X, FileDown, Target, Wand2, Film } from "lucide-react";
 import { useTheme } from "../hooks/useTheme";
 import { useCreatorMode } from "../hooks/useCreatorMode";
@@ -18,16 +17,9 @@ const links = [
 
 export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => void }) {
   const { theme, toggle } = useTheme();
-  const { creatorMode, toggle: toggleCreatorMode } = useCreatorMode();
+  const { creatorMode, enable: enableCreatorMode } = useCreatorMode();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [showToast, setShowToast] = useState(false);
-
-  useEffect(() => {
-    if (!showToast) return;
-    const t = setTimeout(() => setShowToast(false), 3000);
-    return () => clearTimeout(t);
-  }, [showToast]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -94,16 +86,11 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
             </a>
           )}
           <button
-            aria-label="Toggle creator mode"
+            aria-label="Open creator mode"
             aria-pressed={creatorMode}
             onClick={() => {
-              const turningOn = !creatorMode;
-              toggleCreatorMode();
-              if (turningOn) {
-                window.location.href = `${import.meta.env.BASE_URL}unselected/`;
-              } else {
-                setShowToast(true);
-              }
+              enableCreatorMode();
+              window.location.href = `${import.meta.env.BASE_URL}unselected/`;
             }}
             className={`rounded-full p-2 transition ${
               creatorMode
@@ -129,19 +116,6 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
           </button>
         </div>
       </nav>
-
-      <AnimatePresence>
-        {showToast && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            className="pointer-events-none absolute right-6 top-full mt-2 rounded-full bg-slate-900 px-3 py-1.5 text-xs font-medium text-white shadow-lg dark:bg-white dark:text-slate-900"
-          >
-            Creator mode {creatorMode ? "on" : "off"}
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {open && (
         <div className="absolute inset-x-0 top-full border-t border-slate-200 bg-white px-6 py-4 shadow-lg md:hidden dark:border-slate-800 dark:bg-slate-950">

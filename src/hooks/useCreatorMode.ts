@@ -24,5 +24,9 @@ export function useCreatorMode() {
     setCreatorMode((c) => !c);
   }, []);
 
-  return { creatorMode, toggle };
+  const enable = useCallback(() => {
+    setCreatorMode(true);
+  }, []);
+
+  return { creatorMode, toggle, enable };
 }
