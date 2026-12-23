@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Moon, Sun, Menu, X, FileDown, Target, Wand2, Film } from "lucide-react";
 import { useTheme } from "../hooks/useTheme";
 import { useCreatorMode } from "../hooks/useCreatorMode";
@@ -20,6 +21,18 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
   const { creatorMode, enable: enableCreatorMode } = useCreatorMode();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const onHome = location.pathname === "/";
+
+  const goToHashLink = (e: React.MouseEvent, href: string) => {
+    if (onHome) {
+      smoothScrollToHash(e, href);
+    } else {
+      e.preventDefault();
+      navigate(`/${href}`);
+    }
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -38,8 +51,8 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <a
-          href="#top"
-          onClick={(e) => smoothScrollToHash(e, "#top")}
+          href="/#top"
+          onClick={(e) => goToHashLink(e, "#top")}
           className="font-semibold tracking-tight text-slate-900 dark:text-white"
         >
           Soma<span className="text-accent-500">.</span>
@@ -49,10 +62,10 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
           {links.map((l) => (
             <a
               key={l.href}
-              href={l.href}
+              href={l.external ? l.href : `/${l.href}`}
               target={l.external ? "_blank" : undefined}
               rel={l.external ? "noreferrer" : undefined}
-              onClick={l.external ? undefined : (e) => smoothScrollToHash(e, l.href)}
+              onClick={l.external ? undefined : (e) => goToHashLink(e, l.href)}
               className="text-sm font-medium text-slate-600 transition hover:text-accent-600 dark:text-slate-300 dark:hover:text-accent-400"
             >
               {l.label}
@@ -77,20 +90,20 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
             Resume
           </a>
           {creatorMode && (
-            <a
-              href={`${import.meta.env.BASE_URL}unselected/`}
+            <Link
+              to="/unselected"
               aria-label="UNSELECTED"
               className="hidden rounded-full p-2 text-accent-600 transition hover:bg-slate-100 sm:inline-flex dark:text-accent-400 dark:hover:bg-slate-800"
             >
               <Film size={18} />
-            </a>
+            </Link>
           )}
           <button
             aria-label="Open creator mode"
             aria-pressed={creatorMode}
             onClick={() => {
               enableCreatorMode();
-              window.location.href = `${import.meta.env.BASE_URL}unselected/`;
+              navigate("/unselected");
             }}
             className={`rounded-full p-2 transition ${
               creatorMode
@@ -123,12 +136,12 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
             {links.map((l) => (
               <a
                 key={l.href}
-                href={l.href}
+                href={l.external ? l.href : `/${l.href}`}
                 target={l.external ? "_blank" : undefined}
                 rel={l.external ? "noreferrer" : undefined}
                 onClick={(e) => {
                   setOpen(false);
-                  if (!l.external) smoothScrollToHash(e, l.href);
+                  if (!l.external) goToHashLink(e, l.href);
                 }}
                 className="text-sm font-medium text-slate-700 dark:text-slate-200"
               >
@@ -154,14 +167,14 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
               For Recruiters & Collaborators
             </button>
             {creatorMode && (
-              <a
-                href={`${import.meta.env.BASE_URL}unselected/`}
+              <Link
+                to="/unselected"
                 onClick={() => setOpen(false)}
                 className="flex items-center gap-1.5 text-sm font-medium text-accent-600 dark:text-accent-400"
               >
                 <Film size={15} />
                 UNSELECTED
-              </a>
+              </Link>
             )}
           </div>
         </div>

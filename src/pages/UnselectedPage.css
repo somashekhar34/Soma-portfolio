@@ -1,0 +1,222 @@
+.unselected-page {
+  --u-bg: #110f14;
+  --u-fg: #f1ebe4;
+  background: var(--u-bg);
+  color: var(--u-fg);
+  font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.unselected-page h1,
+.unselected-page h2,
+.unselected-page h3,
+.unselected-page .u-subnav {
+  font-family: "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.unselected-page a {
+  color: inherit;
+  text-decoration: none;
+}
+.unselected-page .u-subnav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  justify-content: center;
+  padding: 14px 5vw;
+  background: #110f14ee;
+  font-size: 0.85rem;
+}
+.unselected-page header {
+  min-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 5vw;
+  background:
+    linear-gradient(#110f1455, #110f1433 55%, #110f14),
+    url("/unselected/images/mars.webp") center/cover;
+}
+.unselected-page h1 {
+  font-size: clamp(3rem, 11vw, 8rem);
+  line-height: 1;
+  text-shadow: 0 4px 30px #000a;
+}
+.unselected-page .eyebrow {
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+.unselected-page .lead {
+  font-size: 1.25rem;
+  margin: 18px 0 30px;
+  text-shadow: 0 2px 10px #000;
+}
+.unselected-page .u-button {
+  display: inline-block;
+  background: #e0793f;
+  color: #1a0f08;
+  font-weight: 700;
+  padding: 13px 28px;
+  border-radius: 40px;
+}
+.unselected-page section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 80px 5vw 0;
+  scroll-margin-top: 40px;
+}
+.unselected-page h2 {
+  font-size: 2.4rem;
+  margin-bottom: 24px;
+}
+.unselected-page #story p {
+  font-size: 1.3rem;
+  max-width: 40em;
+  margin-bottom: 14px;
+}
+.unselected-page .hint {
+  color: #bdb4bd;
+  margin: -12px 0 24px;
+}
+.unselected-page .pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+  gap: 28px;
+}
+.unselected-page .pair {
+  background: #1c1922;
+  border-top: 4px solid var(--a);
+  border-radius: 14px;
+  padding: 18px;
+}
+.unselected-page h3 {
+  color: var(--a);
+  margin-bottom: 12px;
+}
+.unselected-page .duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.unselected-page .zoom {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: zoom-in;
+  border-radius: 10px;
+}
+.unselected-page img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  background: #8f8588;
+  border-radius: 10px;
+  transition: transform 0.25s;
+}
+.unselected-page .zoom:hover img {
+  transform: translateY(-6px);
+}
+.unselected-page h4 {
+  margin-top: 10px;
+  font-size: 1.15rem;
+}
+.unselected-page figcaption p {
+  font-size: 0.92rem;
+  color: #bdb4bd;
+  line-height: 1.45;
+  max-width: none;
+}
+.unselected-page .screen {
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff2a;
+  border-radius: 14px;
+  background: #000;
+  overflow: hidden;
+}
+.unselected-page .screen video {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+.unselected-page footer {
+  text-align: center;
+  padding: 90px 5vw 40px;
+}
+.unselected-page footer p {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+}
+.unselected-page small {
+  color: #8d8592;
+}
+.unselected-page dialog {
+  margin: auto;
+  width: min(92vw, 520px);
+  max-height: 94vh;
+  padding: 18px;
+  text-align: center;
+  background: #1c1922;
+  color: inherit;
+  border: 1px solid #ffffff2a;
+  border-radius: 16px;
+}
+.unselected-page dialog::backdrop {
+  background: #000c;
+}
+.unselected-page dialog img {
+  width: auto;
+  max-width: 100%;
+  max-height: 68vh;
+  margin: 0 auto 12px;
+  aspect-ratio: auto;
+}
+.unselected-page dialog h3 {
+  margin: 0;
+}
+.unselected-page .u-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #000a;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .unselected-page img {
+    transition: none;
+  }
+}
+@media (max-width: 600px) {
+  .unselected-page header {
+    min-height: 80vh;
+  }
+  .unselected-page h1 {
+    font-size: 14vw;
+  }
+  .unselected-page section {
+    padding-top: 56px;
+  }
+  .unselected-page .duo {
+    gap: 10px;
+  }
+  .unselected-page .pair {
+    padding: 12px;
+  }
+}

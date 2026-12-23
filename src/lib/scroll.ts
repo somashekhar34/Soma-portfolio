@@ -11,6 +11,13 @@ function targetTop(el: Element): number {
   return el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
 }
 
+export function scrollToId(id: string, behavior: ScrollBehavior = "smooth") {
+  const el = id ? document.getElementById(id) : null;
+  if (!el) return;
+  window.scrollTo({ top: Math.max(targetTop(el), 0), behavior });
+  settleScroll(el);
+}
+
 export function smoothScrollToHash(e: React.MouseEvent, href: string) {
   if (!href.startsWith("#")) return;
   const id = href.slice(1);
@@ -20,6 +27,10 @@ export function smoothScrollToHash(e: React.MouseEvent, href: string) {
   e.preventDefault();
   window.scrollTo({ top: Math.max(targetTop(el), 0), behavior: "smooth" });
   window.history.pushState(null, "", href);
+  settleScroll(el);
+}
+
+function settleScroll(el: Element) {
 
   // Content below the fold (e.g. a testimonial video whose real aspect ratio
   // only arrives once its metadata loads) can shift the page height while the

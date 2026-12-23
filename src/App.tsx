@@ -1,14 +1,8 @@
 import { useState } from "react";
+import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Experience from "./components/Experience";
-import Skills from "./components/Skills";
-import Education from "./components/Education";
-import Contact from "./components/Contact";
-import WorkedFor from "./components/WorkedFor";
-import Testimonials from "./components/Testimonials";
-import Footer from "./components/Footer";
+import HomePage from "./pages/HomePage";
+import UnselectedPage from "./pages/UnselectedPage";
 import RecruiterModal from "./components/RecruiterModal";
 
 export default function App() {
@@ -17,17 +11,10 @@ export default function App() {
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
       <Navbar onOpenRecruiter={() => setRecruiterOpen(true)} />
-      <main>
-        <Hero onOpenRecruiter={() => setRecruiterOpen(true)} />
-        <About />
-        <Experience />
-        <Skills />
-        <Education />
-        <WorkedFor />
-        <Contact />
-        <Testimonials />
-      </main>
-      <Footer />
+      <Routes>
+        <Route path="/" element={<HomePage onOpenRecruiter={() => setRecruiterOpen(true)} />} />
+        <Route path="/unselected" element={<UnselectedPage />} />
+      </Routes>
       {recruiterOpen && <RecruiterModal onClose={() => setRecruiterOpen(false)} />}
     </div>
   );
