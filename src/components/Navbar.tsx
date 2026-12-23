@@ -99,11 +99,15 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
             </Link>
           )}
           <button
-            aria-label="Open creator mode"
+            aria-label={location.pathname === "/unselected" ? "Back to portfolio" : "Open creator mode"}
             aria-pressed={creatorMode}
             onClick={() => {
-              enableCreatorMode();
-              navigate("/unselected");
+              if (location.pathname === "/unselected") {
+                navigate("/");
+              } else {
+                enableCreatorMode();
+                navigate("/unselected");
+              }
             }}
             className={`rounded-full p-2 transition ${
               creatorMode
