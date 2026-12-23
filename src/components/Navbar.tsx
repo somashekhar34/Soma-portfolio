@@ -97,8 +97,13 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
             aria-label="Toggle creator mode"
             aria-pressed={creatorMode}
             onClick={() => {
+              const turningOn = !creatorMode;
               toggleCreatorMode();
-              setShowToast(true);
+              if (turningOn) {
+                window.location.href = `${import.meta.env.BASE_URL}unselected/`;
+              } else {
+                setShowToast(true);
+              }
             }}
             className={`rounded-full p-2 transition ${
               creatorMode
