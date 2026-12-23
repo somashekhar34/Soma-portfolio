@@ -170,16 +170,6 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
               <Target size={15} />
               For Recruiters & Collaborators
             </button>
-            {creatorMode && (
-              <Link
-                to="/unselected"
-                onClick={() => setOpen(false)}
-                className="flex items-center gap-1.5 text-sm font-medium text-accent-600 dark:text-accent-400"
-              >
-                <Film size={15} />
-                UNSELECTED
-              </Link>
-            )}
           </div>
         </div>
       )}
