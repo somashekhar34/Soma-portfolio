@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./UnselectedPage.css";
 
 const ASSET_BASE = `${import.meta.env.BASE_URL}unselected`;
@@ -53,6 +53,14 @@ const pairs: Pair[] = [
 export default function UnselectedPage() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [viewing, setViewing] = useState<Character | null>(null);
+
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = "THE UNSELECTED | A SOMA-TOON animated story";
+    return () => {
+      document.title = previousTitle;
+    };
+  }, []);
 
   const openViewer = (character: Character) => {
     setViewing(character);
