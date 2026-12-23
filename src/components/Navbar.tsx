@@ -100,7 +100,7 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
           )}
           <button
             aria-label={location.pathname === "/unselected" ? "Back to portfolio" : "Open creator mode"}
-            aria-pressed={creatorMode}
+            aria-pressed={location.pathname === "/unselected"}
             onClick={() => {
               if (location.pathname === "/unselected") {
                 navigate("/");
@@ -110,7 +110,7 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
               }
             }}
             className={`rounded-full p-2 transition ${
-              creatorMode
+              location.pathname === "/unselected"
                 ? "bg-accent-600 text-white hover:bg-accent-700"
                 : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
             }`}
