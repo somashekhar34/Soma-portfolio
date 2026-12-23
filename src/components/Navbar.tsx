@@ -66,17 +66,6 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
               {l.label}
             </a>
           ))}
-          {creatorMode && (
-            <a
-              href={`${import.meta.env.BASE_URL}unselected/`}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-1.5 text-sm font-medium text-accent-600 transition hover:text-accent-700 dark:text-accent-400 dark:hover:text-accent-300"
-            >
-              <Film size={15} />
-              UNSELECTED
-            </a>
-          )}
         </div>
 
         <div className="flex items-center gap-2">
@@ -95,6 +84,17 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
             <FileDown size={15} />
             Resume
           </a>
+          {creatorMode && (
+            <a
+              href={`${import.meta.env.BASE_URL}unselected/`}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="UNSELECTED"
+              className="hidden rounded-full p-2 text-accent-600 transition hover:bg-slate-100 sm:inline-flex dark:text-accent-400 dark:hover:bg-slate-800"
+            >
+              <Film size={18} />
+            </a>
+          )}
           <button
             aria-label="Toggle creator mode"
             aria-pressed={creatorMode}
