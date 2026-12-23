@@ -25,7 +25,7 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
 
   useEffect(() => {
     if (!showToast) return;
-    const t = setTimeout(() => setShowToast(false), 1800);
+    const t = setTimeout(() => setShowToast(false), 3000);
     return () => clearTimeout(t);
   }, [showToast]);
 
