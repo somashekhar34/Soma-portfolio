@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Moon, Sun, Menu, X, FileDown, Target, Wand2 } from "lucide-react";
+import { Moon, Sun, Menu, X, FileDown, Target, Wand2, Film } from "lucide-react";
 import { useTheme } from "../hooks/useTheme";
 import { useCreatorMode } from "../hooks/useCreatorMode";
 import { profile } from "../data/resume";
@@ -66,6 +66,17 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
               {l.label}
             </a>
           ))}
+          {creatorMode && (
+            <a
+              href={`${import.meta.env.BASE_URL}unselected/`}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-1.5 text-sm font-medium text-accent-600 transition hover:text-accent-700 dark:text-accent-400 dark:hover:text-accent-300"
+            >
+              <Film size={15} />
+              UNSELECTED
+            </a>
+          )}
         </div>
 
         <div className="flex items-center gap-2">
@@ -165,6 +176,18 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
               <Target size={15} />
               For Recruiters & Collaborators
             </button>
+            {creatorMode && (
+              <a
+                href={`${import.meta.env.BASE_URL}unselected/`}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-1.5 text-sm font-medium text-accent-600 dark:text-accent-400"
+              >
+                <Film size={15} />
+                UNSELECTED
+              </a>
+            )}
           </div>
         </div>
       )}
