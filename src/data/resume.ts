@@ -289,4 +289,5 @@ export const publication = {
   title: "Augmented Reality: Published Research Paper",
   venue: "IJNIET (UGC-approved journal)",
   date: "January 2020",
+  url: "http://www.ijniet.org/wp-content/uploads/2020/02/20.pdf",
 };

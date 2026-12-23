@@ -33,7 +33,14 @@ export default function Education() {
               <FileText size={18} />
               <span className="text-sm font-semibold">Publication</span>
             </div>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{publication.title}</p>
+            <a
+              href={publication.url}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-2 block text-sm text-slate-600 underline-offset-2 hover:text-accent-600 hover:underline dark:text-slate-400 dark:hover:text-accent-400"
+            >
+              {publication.title}
+            </a>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-500">
               {publication.venue} · {publication.date}
             </p>
