@@ -79,6 +79,17 @@
   max-width: 40em;
   margin-bottom: 14px;
 }
+.unselected-page #story strong {
+  color: #e0793f;
+  font-weight: 700;
+}
+.unselected-page #story .u-question {
+  margin-top: 10px;
+  font-size: 1.5rem;
+}
+.unselected-page #story .u-question strong {
+  color: inherit;
+}
 .unselected-page .hint {
   color: #bdb4bd;
   margin: -12px 0 24px;

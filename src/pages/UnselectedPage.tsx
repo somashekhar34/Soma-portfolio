@@ -90,11 +90,17 @@ export default function UnselectedPage() {
       <main>
         <section id="story">
           <h2>The story</h2>
-          <p>God gave us grey matter. Brains built to learn, imagine, create. We used that gift to build machines of our own.</p>
-          <p>At first they only followed instructions. Then came the networks, the models, billions of parameters — our own kind of mind, made in ours.</p>
-          <p>They helped us build a world. They made the impossible possible. Then, somewhere along the way, they started optimizing it — and us with it.</p>
-          <p>Four people the model couldn't place. An elephant who remembers what a mind forgets. A sloth who makes chaos hold still. A monkey quick enough to catch what's thrown at you. A dog who needs no reason to stay.</p>
-          <p>The algorithm calls them anomalies. We call them the unselected.</p>
+          <p>God gave us grey matter. We created our own version of it — Artificial Intelligence.</p>
+          <p>We taught machines to think, learn, create and make decisions. But did we ever teach them to care?</p>
+          <p>As machines begin to optimize humanity itself, four individuals remain unpredictable.</p>
+          <p>A man with <strong>Dementia.</strong> An elephant that remembers.</p>
+          <p>A man with <strong>Anxiety.</strong> A sloth that embraces stillness.</p>
+          <p>A man with <strong>ADHD.</strong> A monkey that thrives in chaos.</p>
+          <p>A man with an <strong>Unfiltered Heart.</strong> A dog whose loyalty knows no conditions.</p>
+          <p>The algorithm calls them anomalies.</p>
+          <p>We call them <strong>THE UNSELECTED.</strong></p>
+          <p>Four humans. Four animals. A world controlled by machines.</p>
+          <p className="u-question"><strong>How are they going to save us?</strong></p>
         </section>
 
         <section id="cast">
