@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { Moon, Sun, Menu, X, FileDown, Target } from "lucide-react";
+import { Moon, Sun, Menu, X, FileDown, Target, Wand2 } from "lucide-react";
 import { useTheme } from "../hooks/useTheme";
+import { useCreatorMode } from "../hooks/useCreatorMode";
 import { profile } from "../data/resume";
 import { smoothScrollToHash } from "../lib/scroll";
 
@@ -16,6 +17,7 @@ const links = [
 
 export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => void }) {
   const { theme, toggle } = useTheme();
+  const { creatorMode, toggle: toggleCreatorMode } = useCreatorMode();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -74,6 +76,18 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
             <FileDown size={15} />
             Resume
           </a>
+          <button
+            aria-label="Toggle creator mode"
+            aria-pressed={creatorMode}
+            onClick={toggleCreatorMode}
+            className={`rounded-full p-2 transition ${
+              creatorMode
+                ? "bg-accent-600 text-white hover:bg-accent-700"
+                : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+            }`}
+          >
+            <Wand2 size={18} />
+          </button>
           <button
             aria-label="Toggle theme"
             onClick={toggle}
