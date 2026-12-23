@@ -87,8 +87,6 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
           {creatorMode && (
             <a
               href={`${import.meta.env.BASE_URL}unselected/`}
-              target="_blank"
-              rel="noreferrer"
               aria-label="UNSELECTED"
               className="hidden rounded-full p-2 text-accent-600 transition hover:bg-slate-100 sm:inline-flex dark:text-accent-400 dark:hover:bg-slate-800"
             >
@@ -179,8 +177,6 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
             {creatorMode && (
               <a
                 href={`${import.meta.env.BASE_URL}unselected/`}
-                target="_blank"
-                rel="noreferrer"
                 onClick={() => setOpen(false)}
                 className="flex items-center gap-1.5 text-sm font-medium text-accent-600 dark:text-accent-400"
               >
