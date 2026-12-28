@@ -58,15 +58,29 @@ export default function Education() {
               <span className="text-sm font-semibold">Certifications</span>
             </div>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-              {certifications.map((c) => (
-                <li
-                  key={c}
-                  className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400"
-                >
-                  <span className="mt-1.5 h-1 w-1 flex-none rounded-full bg-accent-400" />
-                  {c}
-                </li>
-              ))}
+              {certifications.map((c) =>
+                c.url ? (
+                  <li key={c.name}>
+                    <a
+                      href={c.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-start gap-2 text-sm text-slate-600 hover:text-accent-600 hover:underline dark:text-slate-400 dark:hover:text-accent-400"
+                    >
+                      <span className="mt-1.5 h-1 w-1 flex-none rounded-full bg-accent-400" />
+                      {c.name}
+                    </a>
+                  </li>
+                ) : (
+                  <li
+                    key={c.name}
+                    className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400"
+                  >
+                    <span className="mt-1.5 h-1 w-1 flex-none rounded-full bg-accent-400" />
+                    {c.name}
+                  </li>
+                )
+              )}
             </ul>
 
             <div className="mt-6 flex items-center gap-2 text-accent-600 dark:text-accent-400">

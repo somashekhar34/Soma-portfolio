@@ -274,15 +274,20 @@ export const education = {
   gpa: "3.75",
 };
 
-export const certifications = [
-  "Google Cloud Professional Data Engineer",
-  "Microsoft Azure AZ-900",
-  "Udacity: Data Analyst Nanodegree",
-  "Udacity: Intro to Machine Learning with TensorFlow",
-  "Udacity: Natural Language Processing",
-  "Infosys Certified: Python and SQL",
-  "DeepLearning.AI: Generative AI for Everyone",
-  "DeepLearning.AI: ChatGPT Prompt Engineering",
+export type Certification = { name: string; url?: string };
+
+export const certifications: Certification[] = [
+  {
+    name: "Google Cloud Professional Data Engineer",
+    url: "https://www.credly.com/badges/5ae93065-5fac-45eb-989a-9bbc3963b6d4/public_url",
+  },
+  { name: "Microsoft Azure AZ-900" },
+  { name: "Udacity: Data Analyst Nanodegree" },
+  { name: "Udacity: Intro to Machine Learning with TensorFlow" },
+  { name: "Udacity: Natural Language Processing" },
+  { name: "Infosys Certified: Python and SQL" },
+  { name: "DeepLearning.AI: Generative AI for Everyone" },
+  { name: "DeepLearning.AI: ChatGPT Prompt Engineering" },
 ];
 
 export type CredlyBadge = { name: string; url: string };
