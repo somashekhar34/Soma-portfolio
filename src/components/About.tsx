@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { ExternalLink } from "lucide-react";
 import { profile } from "../data/resume";
 
 export default function About() {
@@ -42,8 +43,15 @@ export default function About() {
         >
           {profile.badges.map((b) =>
             b.url ? (
-              <a key={b.label} href={b.url} target="_blank" rel="noreferrer" className="chip hover:text-accent-600 dark:hover:text-accent-400">
+              <a
+                key={b.label}
+                href={b.url}
+                target="_blank"
+                rel="noreferrer"
+                className="chip inline-flex items-center gap-1.5 hover:text-accent-600 dark:hover:text-accent-400"
+              >
                 {b.label}
+                <ExternalLink size={11} className="opacity-60" />
               </a>
             ) : (
               <span key={b.label} className="chip">

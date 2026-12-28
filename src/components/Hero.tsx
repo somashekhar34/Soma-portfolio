@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowDown, FileDown, Mail, Phone, Sparkles, Target } from "lucide-react";
+import { ArrowDown, ExternalLink, FileDown, Mail, Phone, Sparkles, Target } from "lucide-react";
 import { googleCloudPdeBadgeUrl, profile } from "../data/resume";
 import { gmailComposeUrl } from "../lib/links";
 import { smoothScrollToHash } from "../lib/scroll";
@@ -84,6 +84,7 @@ export default function Hero({ onOpenRecruiter }: { onOpenRecruiter: () => void 
           >
             <Sparkles size={14} />
             Google Cloud Professional Data Engineer
+            <ExternalLink size={11} className="opacity-60" />
           </a>
         </motion.div>
 
