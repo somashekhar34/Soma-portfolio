@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import { Award, GraduationCap, FileText } from "lucide-react";
-import { certifications, education, publication } from "../data/resume";
+import { Award, GraduationCap, FileText, ExternalLink, BadgeCheck } from "lucide-react";
+import { certifications, credlyBadges, education, publication } from "../data/resume";
 
 export default function Education() {
   return (
@@ -68,6 +68,59 @@ export default function Education() {
                 </li>
               ))}
             </ul>
+
+            <div className="mt-6 flex items-center gap-2 text-accent-600 dark:text-accent-400">
+              <BadgeCheck size={18} />
+              <span className="text-sm font-semibold">Verified Badges</span>
+            </div>
+            <div className="mt-4 space-y-5">
+              {credlyBadges.map((category) => (
+                <div key={category.title}>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-500">
+                    {category.title}
+                  </p>
+
+                  {category.badges && (
+                    <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+                      {category.badges.map((b) => (
+                        <li key={b.url}>
+                          <a
+                            href={b.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="flex items-center gap-1.5 text-sm text-slate-600 hover:text-accent-600 hover:underline dark:text-slate-400 dark:hover:text-accent-400"
+                          >
+                            <ExternalLink size={13} className="flex-none" />
+                            {b.name}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {category.challenges?.map((challenge) => (
+                    <div key={challenge.title} className="mt-3">
+                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{challenge.title}</p>
+                      <ul className="mt-1.5 grid gap-2 sm:grid-cols-2">
+                        {challenge.badges.map((b) => (
+                          <li key={b.url}>
+                            <a
+                              href={b.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="flex items-center gap-1.5 text-sm text-slate-600 hover:text-accent-600 hover:underline dark:text-slate-400 dark:hover:text-accent-400"
+                            >
+                              <ExternalLink size={13} className="flex-none" />
+                              {b.name}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </div>

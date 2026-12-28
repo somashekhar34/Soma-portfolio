@@ -285,6 +285,61 @@ export const certifications = [
   "DeepLearning.AI: ChatGPT Prompt Engineering",
 ];
 
+export type CredlyBadge = { name: string; url: string };
+export type CredlyChallenge = { title: string; badges: CredlyBadge[] };
+export type CredlyCategory = { title: string; badges?: CredlyBadge[]; challenges?: CredlyChallenge[] };
+
+export const credlyBadges: CredlyCategory[] = [
+  {
+    title: "Professional certificate",
+    badges: [
+      {
+        name: "Professional Data Engineer",
+        url: "https://www.credly.com/badges/5ae93065-5fac-45eb-989a-9bbc3963b6d4/public_url",
+      },
+    ],
+  },
+  {
+    title: "Certified Partner Specialist",
+    challenges: [
+      {
+        title: "Gemini Deployment Challenge",
+        badges: [
+          {
+            name: "Deploy Gemini with Workspace Data Sources and Model Armor",
+            url: "https://www.credly.com/badges/cdbdad96-cada-4862-8a28-388f17534ad7/public_url",
+          },
+          {
+            name: "Govern Agent Access with Gemini platform",
+            url: "https://www.credly.com/badges/e602ab50-46a9-4902-9f71-0f2f7c62e554/public_url",
+          },
+          {
+            name: "Connect Agents and MCP Servers to Gemini",
+            url: "https://www.credly.com/badges/80479b51-4a76-4251-8837-f3ea29652a45/public_url",
+          },
+        ],
+      },
+      {
+        title: "Gemini Agent Development Challenge",
+        badges: [
+          {
+            name: "Accelerate Development with Antigravity",
+            url: "https://www.credly.com/badges/f01fbf31-b696-46e9-805d-91a055dace4b/public_url",
+          },
+          {
+            name: "Evaluate and Improve Agent Development Kit Agents",
+            url: "https://www.credly.com/badges/c2a60d0b-53d7-403e-85d3-f39b94a9f8a5/public_url",
+          },
+          {
+            name: "Serve and Query Authenticated A2A Agents with ADK",
+            url: "https://www.credly.com/badges/1d4f59b5-1a21-4334-90a3-b6dce0e178c2/public_url",
+          },
+        ],
+      },
+    ],
+  },
+];
+
 export const publication = {
   title: "Augmented Reality: Published Research Paper",
   venue: "IJNIET (UGC-approved journal)",
