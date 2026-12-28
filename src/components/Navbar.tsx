@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Moon, Sun, Menu, X, FileDown, Target, Wand2, Film } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { Moon, Sun, Menu, X, FileDown, Target, Wand2 } from "lucide-react";
 import { useTheme } from "../hooks/useTheme";
-import { useCreatorMode } from "../hooks/useCreatorMode";
 import { profile } from "../data/resume";
 import { smoothScrollToHash } from "../lib/scroll";
 
@@ -18,7 +17,6 @@ const links = [
 
 export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => void }) {
   const { theme, toggle } = useTheme();
-  const { creatorMode, enable: enableCreatorMode } = useCreatorMode();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
@@ -89,15 +87,6 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
             <FileDown size={15} />
             Resume
           </a>
-          {creatorMode && (
-            <Link
-              to="/unselected"
-              aria-label="UNSELECTED"
-              className="hidden rounded-full p-2 text-accent-600 transition hover:bg-slate-100 sm:inline-flex dark:text-accent-400 dark:hover:bg-slate-800"
-            >
-              <Film size={18} />
-            </Link>
-          )}
           <button
             aria-label={location.pathname === "/unselected" ? "Back to portfolio" : "Open creator mode"}
             aria-pressed={location.pathname === "/unselected"}
@@ -105,7 +94,6 @@ export default function Navbar({ onOpenRecruiter }: { onOpenRecruiter: () => voi
               if (location.pathname === "/unselected") {
                 navigate("/");
               } else {
-                enableCreatorMode();
                 navigate("/unselected");
               }
             }}
