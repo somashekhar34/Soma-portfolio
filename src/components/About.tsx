@@ -40,11 +40,17 @@ export default function About() {
           transition={{ delay: 0.15 }}
           className="mt-8 flex flex-wrap justify-center gap-2"
         >
-          {profile.badges.map((b) => (
-            <span key={b} className="chip">
-              {b}
-            </span>
-          ))}
+          {profile.badges.map((b) =>
+            b.url ? (
+              <a key={b.label} href={b.url} target="_blank" rel="noreferrer" className="chip hover:text-accent-600 dark:hover:text-accent-400">
+                {b.label}
+              </a>
+            ) : (
+              <span key={b.label} className="chip">
+                {b.label}
+              </span>
+            )
+          )}
         </motion.div>
       </div>
     </section>

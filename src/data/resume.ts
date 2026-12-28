@@ -1,3 +1,6 @@
+export const googleCloudPdeBadgeUrl =
+  "https://www.credly.com/badges/5ae93065-5fac-45eb-989a-9bbc3963b6d4/public_url";
+
 export const profile = {
   name: "Somasekhar Addakula",
   shortName: "Somasekhar Addakula",
@@ -14,7 +17,10 @@ export const profile = {
   // Bump this whenever the resume PDF is replaced so browsers/CDNs don't
   // keep serving a cached copy from the same URL.
   resumeVersion: "2026-12-09-3",
-  badges: ["Google Cloud Professional Data Engineer", "4+ Years Experience"],
+  badges: [
+    { label: "Google Cloud Professional Data Engineer", url: googleCloudPdeBadgeUrl },
+    { label: "4+ Years Experience" },
+  ],
 };
 
 export type Company = {
@@ -279,7 +285,7 @@ export type Certification = { name: string; url?: string };
 export const certifications: Certification[] = [
   {
     name: "Google Cloud Professional Data Engineer",
-    url: "https://www.credly.com/badges/5ae93065-5fac-45eb-989a-9bbc3963b6d4/public_url",
+    url: googleCloudPdeBadgeUrl,
   },
   { name: "Microsoft Azure AZ-900" },
   { name: "Udacity: Data Analyst Nanodegree" },
@@ -300,7 +306,7 @@ export const credlyBadges: CredlyCategory[] = [
     badges: [
       {
         name: "Professional Data Engineer",
-        url: "https://www.credly.com/badges/5ae93065-5fac-45eb-989a-9bbc3963b6d4/public_url",
+        url: googleCloudPdeBadgeUrl,
       },
     ],
   },

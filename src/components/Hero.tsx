@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowDown, FileDown, Mail, Phone, Sparkles, Target } from "lucide-react";
-import { profile } from "../data/resume";
+import { googleCloudPdeBadgeUrl, profile } from "../data/resume";
 import { gmailComposeUrl } from "../lib/links";
 import { smoothScrollToHash } from "../lib/scroll";
 import { LinkedinIcon } from "./icons";
@@ -76,10 +76,15 @@ export default function Hero({ onOpenRecruiter }: { onOpenRecruiter: () => void 
           variants={fadeUp}
           className="mt-4 flex justify-center"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-accent-200 bg-accent-50 px-4 py-1.5 text-xs font-medium text-accent-700 dark:border-accent-500/30 dark:bg-accent-500/10 dark:text-accent-300">
+          <a
+            href={googleCloudPdeBadgeUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-accent-200 bg-accent-50 px-4 py-1.5 text-xs font-medium text-accent-700 transition hover:border-accent-400 dark:border-accent-500/30 dark:bg-accent-500/10 dark:text-accent-300"
+          >
             <Sparkles size={14} />
             Google Cloud Professional Data Engineer
-          </span>
+          </a>
         </motion.div>
 
         <motion.p
